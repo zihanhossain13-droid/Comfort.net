@@ -1,0 +1,875 @@
+<!-- COMMON NAVBAR SOURCE - INDEX #navbarTop -->
+<div class="top-header bg-white" id="commonTopHeader">
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-12">
+        <ul class="list-inline float-right mb-0">
+         <a id="cmft-phone-display" class="cmft-phone-call-link" href="#">
+    <i class="icofont icofont-iphone"></i>
+    <span id="cmft-phone-display-text"></span>
+</a>
+          <li class="list-inline-item border-right py-1 pr-2 mr-2">
+            <a class="cmft-contact-link" href="pages/contact-us.html"><i class="icofont icofont-headphone-alt"></i> Contact</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="main-nav border-bottom shadow-sm sticky-top" id="navbarTop">
+<nav class="navbar navbar-expand-lg navbar-light bg-white pt-0 pb-0">
+<div class="container">
+<a class="navbar-brand" href="/index.html">
+    <img
+        id="cmft-site-logo"
+        alt="COMFORT"
+        src="/images/logo-transparent.png"
+    />
+</a>
+<a aria-controls="hc-nav-1" class="toggle hc-nav-trigger hc-nav-1" href="#" role="button">
+<span></span>
+</a>
+<button aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation" class="navbar-toggler" data-target="#navbarSupportedContent" data-toggle="collapse" type="button">
+<span class="navbar-toggler-icon"></span>
+</button>
+<div class="collapse navbar-collapse" id="navbarSupportedContent">
+<ul class="navbar-nav mr-auto main-nav-left">
+<li class="nav-item">
+<a class="nav-link active" href="/index.html"><i class="icofont-ui-home"></i></a>
+</li>
+<li class="nav-item">
+<a class="nav-link" href="/pages/about-us.html">ABOUT</a>
+</li>
+<li class="nav-item">
+<a class="nav-link cmft-contact-link" href="pages/contact-us.html">CONTACT</a>
+</li>
+<li class="nav-item">
+<a class="nav-link cmft-my-orders-link" href="/orders">MY ORDERS</a>
+</li>
+</ul>
+<form action="product/all-products.html" class="form-inline my-2 my-lg-0 top-search" method="get">
+<button class="btn-link search-navbar-btn" id="search_btn" onclick="handleSearchProductByNavbarButtomClick()" type="button"><i class="icofont-search"></i></button>
+<input class="form-control mr-sm-2 search-navbar-txt" id="search-navbar-txt" name="search" onblur="navbar_search_result_hide()" onfocus="navbar_search_result_show()" placeholder="Type to search products... " type="search" value=""/>
+<div class="navbar_lists" id="auto_navbar_search_list"></div>
+</form>
+<ul class="navbar-nav ml-auto profile-nav-right">
+<li class="nav-item" id="cmft-admin-return-nav" style="display:none;">
+  <a class="nav-link cmft-admin-return-link" href="/admin" aria-label="Return to Admin Panel">
+    <i class="icofont-dashboard"></i>
+    <span>Admin Panel</span>
+  </a>
+</li>
+<li class="nav-item cmft-account-nav-item">
+
+<a class="nav-link ml-0"
+   id="cmft-auth-nav-link"
+   href="#">
+
+<i class="icofont-ui-user"></i>
+<span id="cmft-auth-nav-text">Sign Up</span>
+
+</a>
+
+<div id="cmft-account-menu" class="cmft-account-menu">
+
+<a href="/account">
+<i class="icofont-user"></i>
+<span>My Account</span>
+</a>
+
+<a href="/orders">
+<i class="icofont-list"></i>
+<span>My Orders</span>
+</a>
+
+<a href="/?cart=1">
+<i class="icofont-cart"></i>
+<span>Cart</span>
+</a>
+
+<a href="/checkout">
+<i class="icofont-check-circled"></i>
+<span>Checkout</span>
+</a>
+
+<a href="/profile">
+<i class="icofont-ui-user"></i>
+<span>Profile Settings</span>
+</a>
+
+<div class="cmft-account-menu-divider"></div>
+
+<a href="#" id="cmft-navbar-logout">
+<i class="icofont-logout"></i>
+<span>Logout</span>
+</a>
+
+</div>
+
+</li>
+</ul>
+</div>
+<a class="cmft-cart-nav-link" href="/cart" aria-label="Cart" title="Cart">
+<i class="icofont-cart"></i>
+<span class="cmft-cart-count" id="cmft-cart-count" data-empty="1">0</span>
+</a>
+</div>
+</nav>
+<!-- Cart badge logic lives here (this file is always fetched fresh, so it is never stale in the browser cache).
+     The tiny image below runs it once the navbar is inserted into the page. -->
+<script type="text/plain" id="cmft-cart-badge-src">
+(function () {
+    if (window.__cmftCartBadgeV2) return;
+    window.__cmftCartBadgeV2 = true;
+
+    var BASE = window.location.pathname.indexOf('/cmftcomplete') === 0 ? '/cmftcomplete' : '';
+    var lastCount = null;
+    var cartIds = null;    // product ids in the cart (null = not loaded yet)
+    var cartSlugs = [];    // product slugs in the cart
+    var slugToId = {};     // only loaded (lazily) for guests that already have cart items
+    var slugMapRequested = false;
+
+    function paint() {
+        var el = document.getElementById('cmft-cart-count');
+        if (!el || lastCount === null) return;
+        var text = lastCount > 99 ? '99+' : String(lastCount);
+        var empty = lastCount > 0 ? '0' : '1';
+        if (el.textContent !== text) el.textContent = text;
+        if (el.getAttribute('data-empty') !== empty) el.setAttribute('data-empty', empty);
+    }
+
+    function setCount(n) {
+        lastCount = n;
+        paint();
+    }
+
+    function guestList() {
+        try {
+            var list = JSON.parse(localStorage.getItem('cart') || '[]');
+            return Array.isArray(list) ? list : [];
+        } catch (e) { return []; }
+    }
+
+    // Guests: the shop only stores ids, so slug -> id is needed for the "already in cart" check.
+    // Loaded once, after the page is idle, and only when the guest cart is not empty.
+    function loadSlugMapLater() {
+        if (slugMapRequested) return;
+        slugMapRequested = true;
+        var run = function () {
+            fetch(BASE + '/api/products?per_page=100', { headers: { 'Accept': 'application/json' } })
+                .then(function (r) { return r.json(); })
+                .then(function (d) {
+                    (Array.isArray(d) ? d : (d.data || [])).forEach(function (p) {
+                        if (p && p.slug) slugToId[p.slug] = Number(p.id);
+                    });
+                }).catch(function () {});
+        };
+        if (window.requestIdleCallback) window.requestIdleCallback(run, { timeout: 4000 });
+        else setTimeout(run, 2500);
+    }
+
+    // One refresh at a time; calls made while one is running are merged into a single follow-up.
+    var inflight = null, queued = false;
+
+    async function doRefresh() {
+        var guest = guestList();
+        var n = guest.reduce(function (sum, i) { return sum + (Number(i && i.quantity) || 1); }, 0);
+        var ids = guest.map(function (i) { return Number(i && i.product_id); });
+        var slugs = [];
+        try {
+            var res = await fetch(BASE + '/api/cart?_=' + Date.now(), {
+                cache: 'no-store',
+                headers: { 'Accept': 'application/json' },
+                credentials: 'same-origin'
+            });
+            if (res.ok) {
+                var items = await res.json();
+                if (Array.isArray(items)) {
+                    n = items.reduce(function (sum, i) { return sum + (Number(i.quantity) || 0); }, 0);
+                    ids = items.map(function (i) { return Number(i.product_id); });
+                    slugs = items.map(function (i) { return i.product && i.product.slug; }).filter(Boolean);
+                } else if (guest.length) {
+                    loadSlugMapLater(); // guest answer: the cart lives in this browser
+                }
+            } else if (guest.length) {
+                loadSlugMapLater();
+            }
+        } catch (e) { if (guest.length) loadSlugMapLater(); }
+        cartIds = ids;
+        cartSlugs = slugs;
+        setCount(n);
+    }
+
+    function refresh() {
+        if (inflight) { queued = true; return inflight; }
+        inflight = doRefresh().then(function () {
+            inflight = null;
+            if (queued) { queued = false; refresh(); }
+        }, function () { inflight = null; });
+        return inflight;
+    }
+
+    // Burst of signals (storage + fetch + event ...) -> one refresh.
+    var timer = null;
+    function schedule(ms) {
+        clearTimeout(timer);
+        timer = setTimeout(refresh, ms || 200);
+    }
+
+    // Detect cart changes made by ANY script on this page (no other file needed):
+    // 1) guest cart saved to localStorage "cart"
+    try {
+        var origSetItem = Storage.prototype.setItem;
+        Storage.prototype.setItem = function (key) {
+            var result = origSetItem.apply(this, arguments);
+            if (key === 'cart') schedule();
+            return result;
+        };
+    } catch (e) {}
+
+    // 2) logged-in cart changed through the API (add / update / remove).
+    //    Also: identical GET /api/cart calls made within 1.2s share one network request.
+    var cartCache = null;
+    try {
+        var origFetch = window.fetch;
+        if (typeof origFetch === 'function') {
+            window.fetch = function (input, init) {
+                var url = '', method = 'GET';
+                try {
+                    url = typeof input === 'string' ? input : ((input && input.url) || '');
+                    method = String((init && init.method) || (input && input.method) || 'GET').toUpperCase();
+                } catch (e) {}
+                var isCart = /\/api\/cart(\/|\?|$)/.test(url);
+
+                if (isCart && method === 'GET' && /\/api\/cart(\?[^/]*)?$/.test(url)) {
+                    var now = Date.now();
+                    if (cartCache && now - cartCache.t < 1200) {
+                        return cartCache.p.then(function (r) { return r.clone(); });
+                    }
+                    var p = origFetch.apply(this, arguments);
+                    cartCache = { t: now, p: p };
+                    return p.then(function (r) { return r.clone(); });
+                }
+
+                var promise = origFetch.apply(this, arguments);
+                if (isCart && method !== 'GET') {
+                    cartCache = null;
+                    promise.then(function () { cartCache = null; schedule(0); }, function () {});
+                }
+                return promise;
+            };
+        }
+    } catch (e) {}
+
+    // ---- Same product can only be added to the cart once ----
+    function notify(msg) {
+        if (window.toastr && window.toastr.info) { window.toastr.info(msg); return; }
+        var n = document.createElement('div');
+        n.textContent = msg;
+        n.style.cssText = 'position:fixed;right:20px;bottom:20px;background:#111;color:#fff;padding:12px 16px;border-radius:8px;z-index:2147483647';
+        document.body.appendChild(n);
+        setTimeout(function () { n.remove(); }, 2600);
+    }
+
+    document.addEventListener('click', function (e) {
+        var btn = e.target.closest && e.target.closest('.cmft-add-to-cart, [data-add-to-cart]');
+        if (!btn || cartIds === null) return;
+        var slug = btn.getAttribute('data-product-slug') || '';
+        var id = Number(btn.getAttribute('data-product-id')) ||
+                 Number(btn.getAttribute('data-add-to-cart')) ||
+                 slugToId[slug] || 0;
+        if (!id && !slug) return;
+
+        var inCart = (id && cartIds.indexOf(id) !== -1) || (slug && cartSlugs.indexOf(slug) !== -1);
+        if (inCart) {
+            e.preventDefault();
+            e.stopImmediatePropagation();
+            notify('Already in cart');
+            var html = btn.innerHTML;
+            btn.innerHTML = '<i class="icofont-check-circled"></i> Already in cart';
+            btn.style.pointerEvents = 'none';
+            setTimeout(function () { btn.innerHTML = html; btn.style.pointerEvents = ''; }, 1200);
+            return;
+        }
+        // block a quick double-click while the first add is in flight
+        if (id) cartIds.push(id);
+        if (slug) cartSlugs.push(slug);
+    }, true);
+
+    // ---- Homepage "Explore Categories": always the database categories ----
+    // Other scripts (admin content lists) also write into this box. Whatever they write,
+    // the visible cards are put back to the categories from /active-categories.
+    // The box stays hidden until the right cards are ready (no flash of a wrong list), and the
+    // last good list is remembered in this browser so repeat visits show it instantly.
+    (function () {
+        var box = document.querySelector('#category-items .module-body');
+        if (!box) return;
+
+        var CACHE_KEY = 'cmft_home_categories';
+        var names = [];
+        var cards = [];
+        var restores = 0;
+        var watcher = null;
+        var revealTimer = null;
+
+        box.style.visibility = 'hidden';
+        revealTimer = setTimeout(reveal, 3000); // never leave the section hidden if the network fails
+
+        function reveal() {
+            clearTimeout(revealTimer);
+            box.style.visibility = '';
+        }
+
+        function shownTitles() {
+            return Array.prototype.map.call(box.querySelectorAll('.info-block-title'), function (t) {
+                return String(t.textContent || '').trim();
+            }).join('|');
+        }
+
+        function ensure() {
+            if (!cards.length || shownTitles() === names.join('|') || restores > 20) return;
+            restores++;
+            if (watcher) watcher.disconnect();
+            box.replaceChildren.apply(box, cards);
+            if (watcher) watcher.observe(box, { childList: true });
+        }
+
+        function card(c) {
+            var item = document.createElement('div');
+            item.className = 'module-item module-item-1 info-blocks info-blocks-image';
+
+            var link = document.createElement('a');
+            link.className = 'info-block';
+            link.href = BASE + '/product/all-products.html?category=' + encodeURIComponent(c.slug || '');
+
+            var img = document.createElement('img');
+            img.className = 'info-block-img';
+            img.width = 80;
+            img.height = 80;
+            img.alt = c.name || 'Category';
+            var rel = String(c.image || '').replace(/^\/+/, '');
+            if (rel) {
+                img.src = BASE + (/^(storage\/uploads|images)\/[^\/]+\.(png|jpe?g|webp)$/i.test(rel) ? '/thumb/160/' : '/') + rel;
+                img.decoding = 'async';
+                img.onerror = function () {
+                    if (!this.dataset.tried) { this.dataset.tried = '1'; this.src = BASE + '/' + rel; return; }
+                    this.onerror = null;
+                    this.src = BASE + '/images/logo-transparent.png';
+                };
+            } else {
+                img.style.display = 'none';
+            }
+
+            var content = document.createElement('div');
+            content.className = 'info-block-content';
+            var title = document.createElement('div');
+            title.className = 'info-block-title';
+            title.textContent = c.name || '';
+            var text = document.createElement('div');
+            text.className = 'info-block-text';
+            content.appendChild(title);
+            content.appendChild(text);
+
+            link.appendChild(img);
+            link.appendChild(content);
+            item.appendChild(link);
+            return item;
+        }
+
+        function apply(list) {
+            names = list.map(function (c) { return String(c.name || '').trim(); });
+            cards = list.map(card);
+            restores = 0;
+            ensure();
+            if (!watcher && window.MutationObserver) {
+                watcher = new MutationObserver(ensure);
+                watcher.observe(box, { childList: true });
+            }
+            var section = document.getElementById('category-items');
+            if (section) { section.style.display = ''; section.style.visibility = 'visible'; }
+            reveal();
+        }
+
+        // 1) instantly, from the last good list (repeat visits)
+        var cachedText = null;
+        try {
+            cachedText = localStorage.getItem(CACHE_KEY);
+            var cachedList = cachedText ? JSON.parse(cachedText) : null;
+            if (Array.isArray(cachedList) && cachedList.length) apply(cachedList);
+        } catch (e) { cachedText = null; }
+
+        // 2) from the database (first visit, and to pick up admin changes)
+        fetch(BASE + '/active-categories', { cache: 'no-store', headers: { 'Accept': 'application/json' } })
+            .then(function (r) { return r.json(); })
+            .then(function (list) {
+                if (!Array.isArray(list) || !list.length) { reveal(); return; }
+                var fresh = JSON.stringify(list);
+                try { localStorage.setItem(CACHE_KEY, fresh); } catch (e) {}
+                if (fresh !== cachedText) apply(list); else reveal();
+            })
+            .catch(reveal);
+    })();
+
+    window.cmftRefreshCartBadge = refresh;
+
+    // Initial count.
+    refresh();
+
+    // The navbar is injected after page load: paint the count as soon as the badge exists,
+    // then stop watching the page (a permanent observer slows down busy pages).
+    if (window.MutationObserver) {
+        var observer = new MutationObserver(function () {
+            var el = document.getElementById('cmft-cart-count');
+            if (el && lastCount !== null) { paint(); observer.disconnect(); }
+        });
+        observer.observe(document.documentElement, { childList: true, subtree: true });
+        setTimeout(function () { observer.disconnect(); }, 10000);
+    }
+
+    // Quick re-count after add / remove / quantity clicks (merged with the signals above).
+    document.addEventListener('click', function (e) {
+        if (e.target.closest && e.target.closest('.cmft-add-to-cart, [data-add-to-cart], .remove-cart, .cart-list-product .inc, .cart-list-product .dec')) {
+            schedule(900);
+        }
+    }, true);
+
+    // Coming back to the tab / page: refresh, but at most every 15 seconds.
+    var lastBackRefresh = Date.now();
+    function onBack() {
+        if (Date.now() - lastBackRefresh > 15000) { lastBackRefresh = Date.now(); schedule(0); }
+    }
+    window.addEventListener('pageshow', function (e) { if (e && e.persisted) schedule(0); });
+    window.addEventListener('focus', onBack);
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) onBack(); });
+
+    window.addEventListener('storage', function (e) {
+        if (!e.key || e.key === 'cart') schedule();
+    });
+    window.addEventListener('cmft:cart-changed', function () { schedule(); });
+    window.addEventListener('cmft:cart-count', function (e) {
+        if (e && e.detail && typeof e.detail.count === 'number') setCount(e.detail.count);
+    });
+})();
+</script>
+<img alt="" width="1" height="1" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" onload="try{if(!window.__cmftBadgeBoot){window.__cmftBadgeBoot=1;var s=document.createElement('script');s.text=document.getElementById('cmft-cart-badge-src').text;document.head.appendChild(s);}}catch(e){}this.remove();"/>
+</div>
+<style id="cmft-account-menu-css">
+
+.cmft-account-nav-item {
+    position: relative !important;
+}
+
+/* Same logo size on every page and every screen width.
+   Page-specific stylesheets (e.g. contact page) must not change it. */
+#navbarTop .navbar-brand {
+    flex: 0 0 auto !important;
+    width: 150px !important;
+    max-width: 150px !important;
+    /* The shimmer (::after) is positioned against the logo box only */
+    position: relative !important;
+    isolation: isolate;
+    overflow: hidden;
+}
+
+#navbarTop .navbar-brand img {
+    width: 150px !important;
+    max-width: 150px !important;
+    height: auto !important;
+}
+
+@media (min-width: 992px) {
+    #navbarTop .navbar-brand {
+        margin-right: 10px;
+    }
+
+    /* Make room: slightly tighter menu so the logo never has to shrink */
+    #navbarTop .main-nav-left .nav-link {
+        padding-left: 6px !important;
+        padding-right: 6px !important;
+    }
+}
+
+@media (min-width: 992px) and (max-width: 1199.98px) {
+    #navbarTop .main-nav-left .nav-link {
+        font-size: 12.5px !important;
+        padding-left: 4px !important;
+        padding-right: 4px !important;
+    }
+}
+
+/* Keep "MY ORDERS" on one line on every page */
+.cmft-my-orders-link,
+.cmft-contact-link {
+    white-space: nowrap !important;
+}
+
+.cmft-cart-nav-link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    margin-left: 6px;
+    font-size: 24px;
+    color: #4b1b72 !important;
+    text-decoration: none !important;
+}
+
+.cmft-cart-nav-link:hover {
+    color: #35104f !important;
+}
+
+.cmft-cart-count {
+    position: absolute;
+    top: 2px;
+    right: 0;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 5px;
+    border-radius: 9px;
+    background: #e53935;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 18px;
+    text-align: center;
+}
+
+.cmft-cart-count[data-empty="1"] {
+    display: none;
+}
+
+@media (max-width: 991.98px) {
+    #navbarTop .container {
+        flex-wrap: nowrap !important;
+    }
+
+    /* The hamburger is absolutely positioned at the right edge (30px wide),
+       so keep the cart icon clear of it, just to its left. */
+    .cmft-cart-nav-link {
+        order: 3;
+        margin-left: auto;
+        margin-right: 56px;
+    }
+
+    #navbarTop .hc-nav-trigger,
+    #navbarTop .navbar-toggler {
+        order: 4;
+    }
+}
+
+
+.cmft-admin-return-link {
+    margin-right: 10px !important;
+    padding: 8px 12px !important;
+    border-radius: 7px !important;
+    background: #4b1b72 !important;
+    color: #fff !important;
+    font-weight: 700 !important;
+}
+
+.cmft-admin-return-link:hover,
+.cmft-admin-return-link:focus {
+    background: #35104f !important;
+    color: #fff !important;
+}
+
+/* ===== Desktop navbar: cart icon gets its own reserved spot (never overlaps the name) ===== */
+@media (min-width: 992px) {
+    #navbarTop .navbar > .container { position: relative; padding-right: 64px; }
+    #navbarTop .cmft-cart-nav-link {
+        position: absolute;
+        right: 12px;
+        top: 50%;
+        margin: 0;
+        transform: translateY(-50%);
+    }
+    #navbarTop .navbar-collapse { min-width: 0; }
+    #navbarTop .top-search { flex: 0 1 150px !important; width: 150px !important; min-width: 90px !important; }
+    #navbarTop .search-navbar-txt { width: 90px !important; }
+    #navbarTop .profile-nav-right .nav-link { white-space: nowrap; }
+    #cmft-auth-nav-text {
+        display: inline-block;
+        max-width: 100px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        vertical-align: middle;
+    }
+    .cmft-admin-return-link { padding: 8px 10px !important; margin-right: 6px !important; font-size: 13px; }
+}
+@media (min-width: 1400px) {
+    #navbarTop .navbar > .container { max-width: 1440px; }
+}
+/* Narrow desktops: Admin Panel button shows the icon only */
+@media (min-width: 992px) and (max-width: 1399.98px) {
+    .cmft-admin-return-link span { display: none; }
+}
+
+#navbarTop .navbar-brand {
+    position: relative;
+    isolation: isolate;
+}
+
+#navbarTop .navbar-brand img {
+    display: block;
+    clip-path: none;
+    animation: none;
+}
+
+#navbarTop .navbar-brand::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(110deg, transparent 25%, #ff8c00 38%, #fff27a 46%, #ffffff 51%, #fff8cf 55%, #ff9500 64%, transparent 76%);
+    background-size: 220% 100%;
+    background-position: 155% 0;
+    -webkit-mask: url("/images/logo-transparent.png") center / 100% 100% no-repeat;
+    mask: url("/images/logo-transparent.png") center / 100% 100% no-repeat;
+    filter: drop-shadow(0 0 4px rgba(255, 153, 0, 1));
+    animation: cmftLogoShimmer 1.35s linear infinite;
+}
+
+@keyframes cmftLogoShimmer {
+    0% { background-position: 155% 0; }
+    100% { background-position: -155% 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #navbarTop .navbar-brand::after { animation: none; }
+}
+
+.cmft-account-menu {
+    display: none;
+    position: absolute !important;
+    top: 100% !important;
+    right: 0 !important;
+    left: auto !important;
+    width: 220px !important;
+    min-width: 220px !important;
+    height: auto !important;
+    background: #fff !important;
+    border: 1px solid #e5e5e5 !important;
+    box-shadow: 0 5px 18px rgba(0,0,0,0.12) !important;
+    z-index: 9999999 !important;
+    padding: 6px 0 !important;
+    margin: 0 !important;
+    overflow: visible !important;
+}
+
+.cmft-account-menu.show {
+    display: block !important;
+}
+
+.cmft-account-menu a {
+    display: flex !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 42px !important;
+    box-sizing: border-box !important;
+    align-items: center !important;
+    gap: 10px !important;
+    padding: 10px 16px !important;
+    margin: 0 !important;
+    color: #333 !important;
+    background: #fff !important;
+    text-decoration: none !important;
+    white-space: nowrap !important;
+    line-height: 22px !important;
+}
+
+.cmft-account-menu a span {
+    display: inline-block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    color: #333 !important;
+}
+
+.cmft-account-menu a i {
+    display: inline-block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+
+.cmft-account-menu a:hover {
+    background: #f5f5f5 !important;
+    color: #333 !important;
+}
+
+.cmft-account-menu-divider {
+    display: block !important;
+    width: 100% !important;
+    height: 1px !important;
+    background: #e5e5e5 !important;
+    margin: 5px 0 !important;
+}
+
+.hc-offcanvas-nav .nav-wrapper-0 > .nav-content > ul {
+    display: flex !important;
+    flex-direction: column !important;
+}
+
+.hc-offcanvas-nav .nav-wrapper-0 > .nav-content > ul > li.nav-close {
+    order: -1 !important;
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 2147483647 !important;
+}
+
+.hc-nav-trigger.toggle-open {
+    display: none !important;
+}
+
+</style>
+<!-- Dynamic Admin Website Settings -->
+<script type="text/plain" id="cmft-site-settings-src">
+(function () {
+    if (window.__cmftSiteSettingsV1) return;
+    window.__cmftSiteSettingsV1 = true;
+
+    function appUrl(path) {
+        return window.cmftAppUrl(path);
+    }
+
+    function applySettings(data) {
+        var settings = data && data.settings ? data.settings : {};
+
+        // 1. Website logo
+        var logo = String(settings.logo || "").trim();
+
+        if (logo) {
+            var logoUrl = /^https?:\/\//i.test(logo)
+                ? logo
+                : appUrl(logo.replace(/^\/+/, ""));
+
+            document.querySelectorAll("#cmft-site-logo").forEach(function (img) {
+                img.src = logoUrl;
+            });
+        }
+
+        // 2. Phone number for calling
+        var phone = String(settings.phone || "").trim();
+        var phoneNumber = phone.replace(/[^\d+]/g, "");
+
+        if (phoneNumber) {
+            document.querySelectorAll(".cmft-phone-call-link, .contact-page").forEach(function (el) {
+                el.href = "tel:" + phoneNumber;
+            });
+        }
+
+        // 3. Phone number for display
+      // 3. Phone number for display (Navbar + Footer)
+var displayPhone = String(settings.phone_display || "").trim();
+
+if (displayPhone) {
+    document.querySelectorAll(
+        "#cmft-phone-display-text, #cmft-footer-phone"
+    ).forEach(function (el) {
+        el.textContent = displayPhone;
+    });
+}
+
+// Footer phone call link
+if (phoneNumber) {
+    var footerPhone = document.getElementById("cmft-footer-phone");
+
+    if (footerPhone) {
+        footerPhone.href = "tel:" + phoneNumber;
+    }
+}
+
+        // 4. WhatsApp number
+        var whatsapp = String(settings.whatsapp || settings.phone || "")
+            .replace(/\D/g, "");
+
+        if (whatsapp) {
+            document.querySelectorAll(".whatsapp-chat").forEach(function (el) {
+                el.href = "https://wa.me/" + whatsapp;
+                el.target = "_blank";
+                el.rel = "noopener noreferrer";
+            });
+        }
+
+        // 5. Floating Facebook links
+        var facebook = String(settings.float_facebook || "").trim();
+
+        if (facebook && facebook !== "#") {
+           document.querySelectorAll(
+    ".facebook-web, #social-icon .fb-facebook a, .cmft-footer-facebook"
+).forEach(function (el) {
+    el.href = facebook;
+    el.target = "_blank";
+    el.rel = "noopener noreferrer";
+});
+}
+
+    function loadSettings() {
+        fetch(appUrl("site-content"), {
+            method: "GET",
+            cache: "no-store",
+            headers: {
+                "Accept": "application/json"
+            }
+        })
+        .then(function (response) {
+            if (!response.ok) {
+                throw new Error("Could not load website settings");
+            }
+
+            return response.json();
+        })
+        .then(applySettings)
+        .catch(function (error) {
+            console.error("CMFT website settings:", error);
+        });
+    }
+
+    loadSettings();
+})();
+</script>
+
+<img
+    alt=""
+    width="1"
+    height="1"
+    style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none"
+    src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="
+    onload="
+        try {
+            if (!window.__cmftSiteSettingsBoot) {
+                window.__cmftSiteSettingsBoot = true;
+                var s = document.createElement('script');
+                s.text = document.getElementById('cmft-site-settings-src').text;
+                document.head.appendChild(s);
+            }
+        } catch(e) {
+            console.error(e);
+        }
+        this.remove();
+    "
+/>
+<!-- Dynamic Admin Website Settings END -->
+
+<!-- COMMON NAVBAR SOURCE END -->
+<!-- COMMON NAVBAR SOURCE END -->
+<nav class="hc-nav-original hc-nav-1" id="main-nav"><ul class="first-nav"></ul></nav>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

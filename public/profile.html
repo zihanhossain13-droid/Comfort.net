@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile Settings | COMFORT</title>
+    <link rel="stylesheet" href="styles/profile.css">
+    
+
+    <link href="styles/icon.bin" rel="stylesheet"/>
+    <link href="frontend/assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet"/>
+    <link href="frontend/assets/vendor/slider/slider.css" rel="stylesheet"/>
+    <link href="frontend/assets/vendor/select2/css/select2-bootstrap.css" rel="stylesheet"/>
+    <link href="frontend/assets/vendor/select2/css/select2.min.css" rel="stylesheet"/>
+    <link href="frontend/assets/vendor/fontawesome/css/all.min.css" rel="stylesheet"/>
+    <link href="frontend/assets/vendor/icofont/icofont.min.css" rel="stylesheet"/>
+    <link href="styles/swiper-bundle.min.css" rel="stylesheet"/>
+    <link href="frontend/assets/vendor/owl-carousel/owl.carousel.css" rel="stylesheet"/>
+    <link href="frontend/assets/vendor/owl-carousel/owl.theme.css" rel="stylesheet"/>
+    <link href="frontend/assets/vendor/animate/animate.min.css" rel="stylesheet"/>
+    <link href="frontend/assets/vendor/animate/animate.css" rel="stylesheet"/>
+    <link href="frontend/assets/vendor/ekko-lightbox/ekko-lightbox.css" rel="stylesheet"/>
+    <link href="frontend/assets/vendor/magnify/magnific-popup.min.css" rel="stylesheet"/>
+    <link href="frontend/assets/vendor/whatsapp/floating-wpp.min.css" rel="stylesheet"/>
+    <link href="styles/toastr.min.css" rel="stylesheet"/>
+    <link href="frontend/assets/css/style.css?v=20261012-mobile-signup-1" rel="stylesheet"/>
+
+<style id="cmft-breadcrumb-style">
+.cmft-breadcrumb {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 12px 20px;`r`n    margin-top: 64px;
+    font-size: 12px;
+    color: #777;
+}
+.cmft-breadcrumb a {
+    color: #b08a52;
+    text-decoration: none;
+}
+.cmft-breadcrumb a:hover {
+    text-decoration: underline;
+}
+.cmft-breadcrumb .separator {
+    margin: 0 7px;
+    color: #aaa;
+}
+.cmft-breadcrumb .current {
+    color: #555;
+}
+</style>
+</head>
+
+<body>
+
+        <div class="cmft-breadcrumb">
+        <a href="/">Home</a>
+        <span class="separator">&gt;</span>
+        <span class="current">Profile Settings</span>
+    </div>
+    <main class="account-page">
+
+        <div class="account-heading">
+            <h1>Profile Settings</h1>
+            <p>Update your personal information</p>
+        </div>
+
+        <div class="account-layout">
+
+            <aside class="account-sidebar">
+                <h3>Account Menu</h3>
+
+                <a href="/account">My Account</a>
+                <a href="/orders">My Orders</a>
+                <a href="/profile" class="active">Profile Settings</a>
+                <a href="/">Continue Shopping</a>
+                <a href="#" id="logout-link">Logout</a>
+            </aside>
+
+            <section class="account-content">
+
+                <h2>Edit Profile</h2>
+
+                <form id="profile-form" class="profile-form">
+
+                    <div class="form-group">
+                        <label for="name">Name</label>
+                        <input type="text" id="name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" required>
+                    </div>
+
+                    <div class="form-group full">
+                        <label for="phone">Phone</label>
+                        <input type="text" id="phone">
+                    </div>
+
+                    <div class="form-group full">
+                        <label for="address">Address</label>
+                        <textarea id="address"></textarea>
+                    </div>
+
+                    <p id="message" class="profile-message"></p>
+
+                    <div class="form-actions">
+                        <button type="submit" class="account-button">Update Profile</button>
+                        <a href="/account" class="account-button secondary">Back to Account</a>
+                    </div>
+
+                </form>
+
+            </section>
+
+        </div>
+
+    </main>
+
+    <script>
+        const BASE = window.location.pathname.startsWith('/cmftcomplete') ? '/cmftcomplete' : '';
+        const nameInput = document.getElementById("name");
+        const emailInput = document.getElementById("email");
+        const phoneInput = document.getElementById("phone");
+        const addressInput = document.getElementById("address");
+        const message = document.getElementById("message");
+
+        if (BASE) {
+            document.querySelectorAll('.account-sidebar a, .form-actions a').forEach(a => {
+                const href = a.getAttribute('href');
+                if (href && href.startsWith('/') && href !== '#') {
+                    a.href = BASE + href;
+                }
+            });
+        }
+
+        fetch(BASE + "/auth/me", {
+            headers: {
+                "Accept": "application/json"
+            },
+            credentials: "same-origin"
+        })
+        .then(response => response.json())
+        .then(user => {
+            nameInput.value = user.name || "";
+            emailInput.value = user.email || "";
+            phoneInput.value = user.phone || "";
+            addressInput.value = user.address || "";
+        });
+
+        document.getElementById("profile-form")
+            .addEventListener("submit", async function(event) {
+
+                event.preventDefault();
+
+                const response = await fetch(BASE + "/auth/profile", {
+                    method: "PUT",
+                    credentials: "same-origin",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "Accept": "application/json"
+                    },
+                    body: JSON.stringify({
+                        name: nameInput.value,
+                        email: emailInput.value,
+                        phone: phoneInput.value,
+                        address: addressInput.value
+                    })
+                });
+
+                const data = await response.json();
+
+                message.textContent = response.ok
+                    ? "Profile updated successfully"
+                    : (data.message || "Update failed");
+                message.className = "profile-message " + (response.ok ? "success" : "error");
+            });
+
+        document.getElementById("logout-link")
+            .addEventListener("click", async function(event) {
+
+                event.preventDefault();
+
+                try {
+                    await fetch(BASE + "/auth/logout", {
+                        method: "POST",
+                        credentials: "same-origin",
+                        headers: {
+                            "Accept": "application/json",
+                            "X-Requested-With": "XMLHttpRequest"
+                        }
+                    });
+                } catch (error) {
+                    console.error("Logout error:", error);
+                }
+
+                window.location.href = (BASE || "") + "/";
+            });
+    </script>
+
+
+<link rel="stylesheet" href="frontend/assets/css/demo6b00.css">
+<script src="frontend/assets/vendor/jquery/jquery.min.js"></script>
+<script src="frontend/assets/js/hc-offcanvas-nav0235.js"></script>
+<script src="frontend/assets/js/common-footer.js?v=20261008-footer-phone-2"></script>
+<script src="frontend/assets/js/custom.js?v=20261014-clean-1" type="text/javascript"></script>
+</body>
+</html>
+
+
+
+
+

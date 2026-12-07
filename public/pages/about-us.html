@@ -1,0 +1,635 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <meta name="keywords" content="">
+    <meta name="description" content="">
+
+    <title>About Us | Comfort Foam</title>
+
+    <link href="../frontend/assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+    <link href="../frontend/assets/vendor/fontawesome/css/all.min.css" rel="stylesheet">
+    <link href="../frontend/assets/vendor/icofont/icofont.min.css" rel="stylesheet">
+    <link href="../frontend/assets/vendor/whatsapp/floating-wpp.min.css" rel="stylesheet">
+    <link href="../styles/toastr.min.css" rel="stylesheet">
+    <link href="../frontend/assets/css/style.css?v=20261012-mobile-signup-1" rel="stylesheet">
+
+    <style>
+        html, body {
+            min-height: 100% !important;
+        }
+
+        body {
+            display: flex !important;
+            flex-direction: column !important;
+            overflow-x: hidden;
+        }
+
+        .common-footer-container {
+            position: relative !important;
+            display: block !important;
+            flex: 0 0 auto !important;
+            width: 100% !important;
+            margin-top: auto !important;
+            clear: both !important;
+        }
+
+        /* HIDE ABOUT CONTENT UNTIL API LOADS */
+        .about-us .about-main-image-section,
+        .about-us .about-content-box,
+        .about-us .box-provide {
+            visibility: hidden;
+        }
+
+        .about-us.about-content-ready .about-main-image-section,
+        .about-us.about-content-ready .about-content-box,
+        .about-us.about-content-ready .box-provide {
+            visibility: visible;
+        }
+
+        /* ABOUT IMAGE */
+        .about-image-wrapper {
+            position: relative;
+            width: 100%;
+            height: 600px;
+            overflow: hidden;
+            border-radius: 8px;
+            background: #222;
+        }
+
+        .about-image-wrapper .about_us_image {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+        }
+
+        /* IMAGE OVERLAY */
+        .about-image-overlay {
+            position: absolute;
+            inset: 0;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 40px 45px 35px;
+            background: linear-gradient(
+                to bottom,
+                rgba(0, 0, 0, .60) 0%,
+                rgba(0, 0, 0, .10) 42%,
+                rgba(0, 0, 0, .75) 100%
+            );
+        }
+
+        /* TOP TEXT */
+        .about-top-text {
+            width: 100%;
+            text-align: center;
+        }
+
+        .about-image-title {
+            color: #fff;
+            font-size: 48px;
+            font-weight: 800;
+            letter-spacing: 5px;
+            margin: 0 0 15px;
+            text-shadow: 2px 3px 8px rgba(0, 0, 0, .85);
+        }
+
+        .about-welcome-title {
+            color: #fff;
+            font-size: 34px;
+            font-weight: 700;
+            letter-spacing: 4px;
+            margin: 0;
+            text-shadow: 2px 3px 8px rgba(0, 0, 0, .85);
+        }
+
+        /* DESCRIPTION ON IMAGE BOTTOM */
+        .about-description {
+            width: 100%;
+            color: #fff;
+            font-size: 19px;
+            line-height: 1.8;
+            font-weight: 500;
+            text-align: center;
+            text-shadow: 2px 2px 7px rgba(0, 0, 0, .95);
+        }
+
+        .about-description p {
+            margin: 0;
+        }
+
+        /* MISSION AND VISION */
+        .about-content-box {
+            background: #fff;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, .08);
+        }
+
+        .about-content-box h5 {
+            color: #222;
+            margin-top: 0;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .about-content-box p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* PROVIDE SECTION */
+        .about-section-title {
+            font-size: 40px;
+            letter-spacing: 3px;
+            font-weight: 700;
+        }
+
+        .about-section-subtitle {
+            font-size: 25px;
+            letter-spacing: 1px;
+        }
+
+        .provide-item {
+            position: relative;
+        }
+
+        .provide-item h5 {
+            font-weight: 700;
+        }
+
+        .provide-description {
+            line-height: 1.7;
+        }
+
+        @media (max-width: 991.98px) {
+            .about-image-wrapper {
+                height: 480px;
+            }
+
+            .about-image-title {
+                font-size: 38px;
+            }
+
+            .about-welcome-title {
+                font-size: 27px;
+            }
+        }
+
+        @media (max-width: 575.98px) {
+            .about-image-wrapper {
+                height: 420px;
+            }
+
+            .about-image-overlay {
+                padding: 25px 15px 20px;
+            }
+
+            .about-image-title {
+                font-size: 27px;
+                letter-spacing: 2px;
+            }
+
+            .about-welcome-title {
+                font-size: 20px;
+                letter-spacing: 2px;
+            }
+
+            .about-description {
+                font-size: 14px;
+                line-height: 1.6;
+            }
+
+            .about-section-title {
+                font-size: 28px;
+            }
+
+            .about-section-subtitle {
+                font-size: 18px;
+            }
+
+            .about-content-box {
+                padding: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="preloader" style="display:none;">
+        <div class="intro-banner-vdo-play-btn violetBg">
+            <span class="ripple violetBg"></span>
+            <span class="ripple violetBg"></span>
+            <span class="ripple violetBg"></span>
+        </div>
+    </div>
+
+    <div class="search_navbar_items" id="search_products">
+
+        <div class="social-icon d-block" id="social-icon">
+            <div class="fb-facebook">
+                <a href="#" target="_blank">
+                    <i class="fab fa-facebook-f"></i>
+                </a>
+            </div>
+        </div>
+
+        <section class="about-us">
+            <div class="container">
+
+                <!-- ABOUT IMAGE AND TEXT -->
+                <div class="about-main-image-section mb-5">
+
+                    <div class="about-image-wrapper">
+
+                        <img
+                            class="about_us_image"
+                            alt="About Comfort"
+                        >
+
+                        <div class="about-image-overlay">
+
+                            <div class="about-top-text">
+
+                                <h2 class="about-image-title"></h2>
+
+                                <h3 class="about-welcome-title"></h3>
+
+                            </div>
+
+                            <div class="about-description about_us_para">
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- OUR MISSION -->
+                <div class="row mb-4">
+                    <div class="col-12 p-0">
+                        <div class="mission about-content-box text-left">
+
+                            <h5 class="mission-title"></h5>
+
+                            <div class="mission-content"></div>
+
+                        </div>
+                    </div>
+                </div>
+
+                <!-- OUR VISION -->
+                <div class="row mb-5">
+                    <div class="col-12 p-0">
+                        <div class="vision about-content-box text-left">
+
+                            <h5 class="vision-title"></h5>
+
+                            <div class="vision-content"></div>
+
+                        </div>
+                    </div>
+                </div>
+
+                <!-- WHAT WE PROVIDE -->
+                <section class="pt-5 pb-4 pbc-5 box-provide bg-white text-center w-100">
+
+                    <div class="section-title text-center mb-5">
+
+                        <h2 class="text-dark about-section-title provide-section-title"></h2>
+
+                        <p class="about-section-subtitle provide-section-subtitle"></p>
+
+                    </div>
+
+                    <div class="container">
+                        <div class="row">
+
+                            <!-- CARD 1 -->
+                            <div class="col-lg-4 col-md-4 px-4 mb-4 provide-item rounded">
+                                <div class="mt-4 mb-4">
+                                    <i class="icofont icofont-cart about-us-icon icofont-5x text-danger"></i>
+                                </div>
+                                <h5 class="mt-3 mb-3 text-dark"></h5>
+                                <div class="provide-description"></div>
+                            </div>
+
+                            <!-- CARD 2 -->
+                            <div class="col-lg-4 col-md-4 px-4 mb-4 provide-item rounded">
+                                <div class="mt-4 mb-4">
+                                    <i class="icofont icofont-earth about-us-icon icofont-5x text-danger"></i>
+                                </div>
+                                <h5 class="mt-3 mb-3 text-dark"></h5>
+                                <div class="provide-description"></div>
+                            </div>
+
+                            <!-- CARD 3 -->
+                            <div class="col-lg-4 col-md-4 px-4 mb-4 provide-item rounded">
+                                <div class="mt-4 mb-4">
+                                    <i class="icofont icofont-refresh about-us-icon icofont-5x text-danger"></i>
+                                </div>
+                                <h5 class="mt-3 mb-3 text-dark"></h5>
+                                <div class="provide-description"></div>
+                            </div>
+
+                            <!-- CARD 4 -->
+                            <div class="col-lg-4 col-md-4 px-4 mb-4 provide-item rounded">
+                                <div class="mt-4 mb-4">
+                                    <i class="icofont icofont-truck about-us-icon icofont-5x text-danger"></i>
+                                </div>
+                                <h5 class="mt-3 mb-3 text-dark"></h5>
+                                <div class="provide-description"></div>
+                            </div>
+
+                            <!-- CARD 5 -->
+                            <div class="col-lg-4 col-md-4 px-4 mb-4 provide-item rounded">
+                                <div class="mt-4 mb-4">
+                                    <i class="icofont icofont-basket about-us-icon icofont-5x text-danger"></i>
+                                </div>
+                                <h5 class="mt-3 mb-3 text-dark"></h5>
+                                <div class="provide-description"></div>
+                            </div>
+
+                            <!-- CARD 6 -->
+                            <div class="col-lg-4 col-md-4 px-4 mb-4 provide-item rounded">
+                                <div class="mt-4 mb-4">
+                                    <i class="icofont icofont-tag about-us-icon icofont-5x text-danger"></i>
+                                </div>
+                                <h5 class="mt-3 mb-3 text-dark"></h5>
+                                <div class="provide-description"></div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                </section>
+
+                <!-- CONTACT LINKS -->
+                <a class="contact-page mr-3 d-none d-md-none d-lg-block"
+                   href="../pages/contact-us.html"
+                   target="_blank"
+                   title="Click To Go Contact Page">
+                    <i class="fas fa-phone fa-flip-horizontal"></i>
+                </a>
+
+                <a class="whatsapp-chat mr-3 d-none d-md-none d-lg-block"
+                   href="#"
+                   target="_blank"
+                   title="Click To Go Whatsapp">
+                    <i class="fab fa-whatsapp"></i>
+                </a>
+
+                <a class="facebook-web mr-3 d-none d-md-none d-lg-block"
+                   href="#"
+                   target="_blank"
+                   title="Click To Go Facebook">
+                    <i class="fab fa-facebook-f"></i>
+                </a>
+
+            </div>
+        </section>
+
+    </div>
+
+    <!-- DYNAMIC ABOUT PAGE CONTENT -->
+    <script>
+    (function () {
+
+        "use strict";
+
+        const API_URL = "/site-content";
+
+        const aboutSection = document.querySelector(".about-us");
+
+        function setText(element, value) {
+
+            if (!element || value === null || value === undefined) {
+                return;
+            }
+
+            element.textContent = value;
+        }
+
+        function setHtml(element, value) {
+
+            if (!element || value === null || value === undefined) {
+                return;
+            }
+
+            element.innerHTML = value;
+        }
+
+        function setImage(element, image) {
+
+            if (!element || !image) return;
+
+            const path = String(image).trim();
+
+            if (!path) return;
+
+            if (/^(https?:)?\/\//i.test(path) || path.startsWith("data:")) {
+                element.src = path;
+            } else {
+                element.src = "/" + path.replace(/^\/+/, "");
+            }
+        }
+
+        function getAboutItems(data) {
+
+            return data &&
+                data.lists &&
+                Array.isArray(data.lists.about_page)
+                    ? data.lists.about_page
+                    : [];
+
+        }
+
+        function renderAboutPage(data) {
+
+            const items = getAboutItems(data);
+
+            if (!items.length) {
+                throw new Error("About page content not found in API.");
+            }
+
+            // 0: WHO WE ARE + IMAGE
+            const who = items[0];
+
+            if (who) {
+
+                setText(
+                    document.querySelector(".about-image-title"),
+                    who.title
+                );
+
+                setImage(
+                    document.querySelector(".about_us_image"),
+                    who.image
+                );
+            }
+
+            // 1: WELCOME + DESCRIPTION
+            const welcome = items[1];
+
+            if (welcome) {
+
+                setText(
+                    document.querySelector(".about-welcome-title"),
+                    welcome.title
+                );
+
+                setHtml(
+                    document.querySelector(".about_us_para"),
+                    welcome.text || ""
+                );
+            }
+
+            // 2: OUR MISSION
+            const mission = items[2];
+
+            if (mission) {
+
+                setText(
+                    document.querySelector(".mission-title"),
+                    mission.title
+                );
+
+                setHtml(
+                    document.querySelector(".mission-content"),
+                    mission.text || ""
+                );
+            }
+
+            // 3: OUR VISION
+            const vision = items[3];
+
+            if (vision) {
+
+                setText(
+                    document.querySelector(".vision-title"),
+                    vision.title
+                );
+
+                setHtml(
+                    document.querySelector(".vision-content"),
+                    vision.text || ""
+                );
+            }
+
+            // 4-9: WHAT WE PROVIDE CARDS
+            const cards = document.querySelectorAll(
+                ".box-provide .provide-item"
+            );
+
+            cards.forEach(function (card, index) {
+
+                const item = items[index + 4];
+
+                if (!item) {
+                    card.style.display = "none";
+                    return;
+                }
+
+                card.style.display = "";
+
+                setText(
+                    card.querySelector("h5"),
+                    item.title
+                );
+
+                setHtml(
+                    card.querySelector(".provide-description"),
+                    item.text || ""
+                );
+            });
+
+            // 10: PROVIDE SECTION TITLE
+            if (items[10]) {
+
+                setText(
+                    document.querySelector(".provide-section-title"),
+                    items[10].title
+                );
+
+            } else {
+
+                document.querySelector(".provide-section-title").style.display = "none";
+
+            }
+
+            // 11: PROVIDE SECTION SUBTITLE
+            if (items[11]) {
+
+                setText(
+                    document.querySelector(".provide-section-subtitle"),
+                    items[11].title
+                );
+
+            } else {
+
+                document.querySelector(".provide-section-subtitle").style.display = "none";
+
+            }
+
+            // SHOW CONTENT ONLY AFTER API DATA IS RENDERED
+            aboutSection.classList.add("about-content-ready");
+
+            console.log("Latest Admin About Content Loaded.");
+
+        }
+
+        fetch(API_URL + "?t=" + Date.now(), {
+            method: "GET",
+            cache: "no-store",
+            headers: {
+                "Accept": "application/json"
+            }
+        })
+
+        .then(function (response) {
+
+            if (!response.ok) {
+                throw new Error("API error: " + response.status);
+            }
+
+            return response.json();
+
+        })
+
+        .then(function (data) {
+
+            renderAboutPage(data);
+
+        })
+
+        .catch(function (error) {
+
+            console.error("About page loading error:", error);
+
+            // Keep old/static content hidden if API fails.
+            aboutSection.classList.remove("about-content-ready");
+
+        });
+
+    })();
+    </script>
+
+    <!-- JAVASCRIPT FILES -->
+    <link rel="stylesheet" href="../frontend/assets/css/demo6b00.css">
+
+    <script src="../frontend/assets/vendor/jquery/jquery.min.js"></script>
+    <script src="../frontend/assets/js/hc-offcanvas-nav0235.js"></script>
+    <script src="../frontend/assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="../frontend/assets/vendor/owlcarousel/owl.carousel.min.js"></script>
+    <script src="../frontend/assets/js/custom.js?v=20261012-mobile-drawer-close-fix-2"></script>
+    <script src="../frontend/assets/js/common-footer.js?v=20261008-footer-phone-2"></script>
+
+</body>
+</html>

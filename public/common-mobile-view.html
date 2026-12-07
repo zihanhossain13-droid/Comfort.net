@@ -1,0 +1,50 @@
+<div class="footer-fix-nav shadow">
+  <div class="row">
+    <div class="col">
+      <a href="/index.html" aria-label="Home"><i class="icofont icofont-home"></i></a>
+    </div>
+    <div class="col">
+      <a class="mobile-blantershow-chat" href="#" title="Go To WhatsApp" aria-label="WhatsApp">
+        <i class="icofont fab fa-whatsapp"></i>
+      </a>
+    </div>
+    <div class="col">
+      <a class="mobile-facebook-web" href="https://www.facebook.com/" target="_blank" rel="noopener" title="Go To Facebook" aria-label="Facebook">
+        <i class="icofont fab fa-facebook-f"></i>
+      </a>
+    </div>
+    <div class="col">
+      <a data-target="#mobileResponsiveFooterMenu" data-toggle="modal" href="#" type="button" aria-label="Search">
+        <i class="icofont icofont-search"></i>
+      </a>
+    </div>
+    <div class="col">
+      <a href="#" id="cmft-mobile-auth-link" aria-label="Sign Up">
+        <i class="icofont icofont-ui-user"></i><span>Sign Up</span>
+      </a>
+    </div>
+    <div class="col">
+      <a href="/orders" aria-label="My Orders"><i class="icofont icofont-list"></i></a>
+    </div>
+    <div class="col border-0" id="mobile-scrollup">
+      <a href="#" aria-label="Back to top"><i class="icofont-arrow-up"></i></a>
+    </div>
+  </div>
+</div>
+
+<div aria-hidden="true" aria-labelledby="cmft-mobile-search-title" class="modal fade" id="mobileResponsiveFooterMenu" role="dialog" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered" role="document">
+    <div class="modal-content mobile-search-box">
+      <div class="modal-header">
+        <h5 class="modal-title" id="cmft-mobile-search-title" style="background:none;color:#6400b3;font-weight:bold;">Search Products</h5>
+        <button aria-label="Close" class="close" data-dismiss="modal" type="button"><span aria-hidden="true"></span></button>
+      </div>
+      <div class="modal-body">
+        <form action="/product/product-search.html" method="get">
+          <input aria-label="Search" class="form-control form-control-lg mb-3" name="search_products" placeholder="Search for products" required type="text" value="" />
+          <button class="btn btn-outline-primary btn-block btn-lg" id="search_btns" type="submit">Search</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

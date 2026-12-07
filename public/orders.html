@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Orders | COMFORT </title>
+    <link href="styles/icon.bin" rel="stylesheet"/>
+    <link href="frontend/assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet"/>
+    <link href="frontend/assets/vendor/slider/slider.css" rel="stylesheet"/>
+    <link href="frontend/assets/vendor/select2/css/select2-bootstrap.css" rel="stylesheet"/>
+    <link href="frontend/assets/vendor/select2/css/select2.min.css" rel="stylesheet"/>
+    <link href="frontend/assets/vendor/fontawesome/css/all.min.css" rel="stylesheet"/>
+    <link href="frontend/assets/vendor/icofont/icofont.min.css" rel="stylesheet"/>
+    <link href="styles/swiper-bundle.min.css" rel="stylesheet"/>
+    <link href="frontend/assets/vendor/owl-carousel/owl.carousel.css" rel="stylesheet"/>
+    <link href="frontend/assets/vendor/owl-carousel/owl.theme.css" rel="stylesheet"/>
+    <link href="frontend/assets/vendor/animate/animate.min.css" rel="stylesheet"/>
+    <link href="frontend/assets/vendor/animate/animate.css" rel="stylesheet"/>
+    <link href="frontend/assets/vendor/ekko-lightbox/ekko-lightbox.css" rel="stylesheet"/>
+    <link href="frontend/assets/vendor/magnify/magnific-popup.min.css" rel="stylesheet"/>
+    <link href="frontend/assets/vendor/whatsapp/floating-wpp.min.css" rel="stylesheet"/>
+    <link href="styles/toastr.min.css" rel="stylesheet"/>
+    <link href="frontend/assets/css/style.css?v=20261012-mobile-signup-1" rel="stylesheet"/>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #f7f7f7;
+            font-family: Arial, sans-serif;
+            color: #333;
+        }
+
+        .orders-page {
+            max-width: 1100px;
+            margin: 15px auto 50px;
+            padding: 0 20px;
+        }
+
+        .orders-heading {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .orders-heading h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .orders-heading p {
+            color: #777;
+        }
+
+        .order-card {
+            background: #fff;
+            border: 1px solid #e5e5e5;
+            border-radius: 6px;
+            padding: 25px;
+            margin-bottom: 20px;
+        }
+
+        .order-header {
+            display: flex;
+            justify-content: flex-end; /* order number is not shown; status stays on the right */
+            gap: 15px;
+            flex-wrap: wrap;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 15px;
+        }
+
+        .order-header h3 {
+            margin: 0;
+            font-size: 18px;
+        }
+
+        .order-status {
+            color: #b08a52;
+            font-weight: bold;
+            text-transform: capitalize;
+        }
+
+        .order-info {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            padding: 20px 0;
+        }
+
+        .order-info span {
+            display: block;
+            color: #777;
+            font-size: 13px;
+            margin-bottom: 6px;
+        }
+
+        .order-info strong {
+            font-size: 16px;
+        }
+
+        .order-items {
+            border-top: 1px solid #eee;
+            padding-top: 15px;
+        }
+
+        .order-items h4 {
+            margin-top: 0;
+        }
+
+        .item-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            padding: 8px 0;
+            color: #666;
+        }
+
+        .item-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-width: 0;
+        }
+
+        .item-info img {
+            flex: 0 0 56px;
+            width: 56px;
+            height: 56px;
+            object-fit: cover;
+            border-radius: 8px;
+            background: #f3f3f3;
+            border: 1px solid #eee;
+        }
+
+        .empty-orders {
+            background: #fff;
+            padding: 45px 20px;
+            text-align: center;
+            border: 1px solid #eee;
+        }
+
+        .navigation {
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        .navigation a {
+            display: inline-block;
+            padding: 12px 22px;
+            margin: 5px;
+            background: #b08a52;
+            color: #fff;
+            text-decoration: none;
+            border-radius: 4px;
+        }
+
+        @media (max-width: 650px) {
+            .orders-page {
+                margin: 30px auto;
+            }
+
+            .orders-heading h1 {
+                font-size: 26px;
+            }
+
+            .order-info {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+        }
+    </style>
+
+<style id="cmft-breadcrumb-style">
+.cmft-breadcrumb {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 12px 20px;
+    margin-top: 28px;
+    font-size: 12px;
+    color: #777;
+}
+.cmft-breadcrumb a {
+    color: #b08a52;
+    text-decoration: none;
+}
+.cmft-breadcrumb a:hover {
+    text-decoration: underline;
+}
+.cmft-breadcrumb .separator {
+    margin: 0 7px;
+    color: #aaa;
+}
+.cmft-breadcrumb .current {
+    color: #555;
+}
+</style>
+</head>
+
+<body>
+
+        <div class="cmft-breadcrumb">
+        <a href="/">Home</a>
+        <span class="separator">&gt;</span>
+        <span class="current">My Orders</span>
+    </div>
+    <main class="orders-page">
+
+        <div class="orders-heading">
+            <h1>My Orders</h1>
+            <p>View your order history and order status</p>
+        </div>
+
+        <div id="orders-container">
+            Loading orders...
+        </div>
+
+        <div class="navigation">
+            <a href="/account">My Account</a>
+            <a href="/cart">Cart</a>
+            <a href="/">Back to Home</a>
+        </div>
+
+    </main>
+
+    <script>
+        const BASE = window.location.pathname.startsWith('/cmftcomplete') ? '/cmftcomplete' : '';
+
+        if (BASE) {
+            document.querySelectorAll('.navigation a').forEach(a => {
+                const href = a.getAttribute('href');
+                if (href && href.startsWith('/')) {
+                    a.href = BASE + href;
+                }
+            });
+        }
+
+        const esc = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+        function readGuestRefs() {
+            try {
+                const list = JSON.parse(localStorage.getItem('cmft_guest_orders') || '[]');
+                return Array.isArray(list) ? list : [];
+            } catch (e) { return []; }
+        }
+
+        async function fetchUserOrders() {
+            try {
+                // Guests: skip the account call (it would only answer 401).
+                const me = await fetch(BASE + "/auth/me", { credentials: "same-origin", headers: { "Accept": "application/json" } });
+                const meUser = me.ok ? await me.json() : null;
+                if (!meUser || !meUser.id) return { loggedIn: false, orders: [] };
+                const response = await fetch(BASE + "/auth/orders", {
+                    method: "GET",
+                    credentials: "same-origin",
+                    headers: { "Accept": "application/json" }
+                });
+                if (!response.ok) return { loggedIn: false, orders: [] };
+                const resJson = await response.json();
+                return { loggedIn: true, orders: Array.isArray(resJson) ? resJson : (resJson.data || []) };
+            } catch (e) {
+                return { loggedIn: false, orders: [] };
+            }
+        }
+
+        async function fetchGuestOrders() {
+            const refs = readGuestRefs();
+            if (!refs.length) return [];
+            try {
+                const response = await fetch(BASE + "/api/orders/lookup", {
+                    method: "POST",
+                    credentials: "same-origin",
+                    headers: { "Accept": "application/json", "Content-Type": "application/json" },
+                    body: JSON.stringify({ orders: refs.map(r => ({ id: r.id, token: r.token })) })
+                });
+                return response.ok ? await response.json() : [];
+            } catch (e) {
+                return [];
+            }
+        }
+
+        async function loadOrders() {
+            const container = document.getElementById("orders-container");
+
+            try {
+                const [user, guestOrders] = await Promise.all([fetchUserOrders(), fetchGuestOrders()]);
+
+                // "My Account" only makes sense when logged in.
+                const accountLink = document.querySelector('.navigation a[href$="/account"]');
+                if (accountLink && !user.loggedIn) accountLink.style.display = 'none';
+
+                // Merge account orders + guest orders from this browser (no duplicates).
+                const byId = new Map();
+                user.orders.concat(guestOrders).forEach(o => byId.set(o.id, o));
+                const orders = Array.from(byId.values())
+                    .sort((x, y) => new Date(y.created_at) - new Date(x.created_at));
+
+                if (!orders.length) {
+                    container.innerHTML = `
+                        <div class="empty-orders">
+                            <h3>No Orders Yet</h3>
+                            <p>You have not placed any orders from this browser or account.</p>
+                        </div>
+                    `;
+                    return;
+                }
+
+                container.innerHTML = orders.map(order => {
+
+                    const orderDate = new Date(order.created_at)
+                        .toLocaleDateString();
+
+                    const items = (order.items || []).map(item => {
+                        const p = item.product || {};
+                        const name = esc(p.name || ('Product #' + item.product_id));
+                        const fallback = (BASE || '') + '/images/logo-transparent.png';
+                        const rel = p.image ? String(p.image).replace(/^\/+/, '') : '';
+                        const original = rel ? (BASE || '') + '/' + rel : fallback;
+                        const img = rel
+                            ? (BASE || '') + (/^(storage\/uploads|images)\/[^\/]+\.(png|jpe?g|webp)$/i.test(rel) ? '/thumb/120/' : '/') + rel
+                            : fallback;
+                        return `
+                            <div class="item-row">
+                                <span class="item-info">
+                                    <img src="${esc(img)}" alt="${name}" loading="lazy"
+                                         onerror="if(!this.dataset.t){this.dataset.t=1;this.src='${esc(original)}'}else{this.onerror=null;this.src='${fallback}'}">
+                                    <span><strong>${name}</strong> × ${item.quantity}</span>
+                                </span>
+
+                                <strong>
+                                    ৳${Number(item.subtotal).toFixed(2)}
+                                </strong>
+                            </div>
+                        `;
+                    }).join("");
+
+                    return `
+                        <div class="order-card">
+
+                            <div class="order-header">
+                                <span class="order-status">
+                                    ${order.status}
+                                </span>
+                            </div>
+
+                            <div class="order-info">
+
+                                <div>
+                                    <span>Order Date</span>
+                                    <strong>${orderDate}</strong>
+                                </div>
+
+                                <div>
+                                    <span>Total Amount</span>
+                                    <strong>
+                                        ৳${Number(order.total).toFixed(2)}
+                                    </strong>
+                                </div>
+
+                                <div>
+                                    <span>Customer</span>
+                                    <strong>${esc(order.customer_name)}</strong>
+                                </div>
+
+                                <div>
+                                    <span>Payment Method</span>
+                                    <strong>${order.payment_method || 'Cash on Delivery'}</strong>
+                                </div>
+
+                            </div>
+
+                            <div class="order-items">
+                                <h4>Order Items</h4>
+                                ${items || "<p>No items found.</p>"}
+                            </div>
+
+                        </div>
+                    `;
+                }).join("");
+
+            } catch (error) {
+                console.error("Orders loading error:", error);
+
+                container.innerHTML = `
+                    <div class="empty-orders">
+                        Unable to load orders.
+                    </div>
+                `;
+            }
+        }
+
+        loadOrders();
+    </script>
+
+
+<script src="frontend/assets/js/common-footer.js?v=20261008-footer-phone-2"></script>
+<link rel="stylesheet" href="frontend/assets/css/demo6b00.css">
+<script src="frontend/assets/vendor/jquery/jquery.min.js"></script>
+<script src="frontend/assets/js/hc-offcanvas-nav0235.js"></script>
+<script src="frontend/assets/js/custom.js?v=20261014-clean-1" type="text/javascript"></script>
+</body>
+</html>
+
+
+
+
+

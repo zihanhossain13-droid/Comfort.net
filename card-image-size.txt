@@ -1,0 +1,15 @@
+﻿Product Card Fixed Image Size
+
+Width: 100%
+Height: 200px
+Object Fit: contain
+Object Position: center
+
+CSS:
+
+.product-card-image {
+    width: 100%;
+    height: 200px;
+    object-fit: contain;
+    object-position: center;
+}

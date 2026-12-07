@@ -1,0 +1,242 @@
+
+
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Order;
+use Carbon\Carbon;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+
+class AdminOrderReportController extends Controller
+
+
+class AdminOrderReportController extends Controller
+{
+    /**
+     * Resolve the selected report period.
+     */
+    private function resolvePeriod(Request $request): array
+    {
+        $period = $request->input('period', 'monthly');
+
+        $request->validate([
+            'period' => 'required|in:daily,weekly,monthly,yearly,custom',
+            'date' => 'nullable|date_format:Y-m-d',
+            'month' => 'nullable|integer|min:1|max:12',
+            'year' => 'nullable|integer|min:2000|max:2100',
+            'start_date' => 'required_if:period,custom|nullable|date_format:Y-m-d',
+            'end_date' => 'required_if:period,custom|nullable|date_format:Y-m-d|after_or_equal:start_date',
+        ]);
+
+        $now = now();
+
+        switch ($period) {
+            case 'daily':
+                $date = Carbon::parse(
+                    $request->input('date', $now->toDateString())
+                );
+
+                $start = $date->copy()->startOfDay();
+                $end = $date->copy()->endOfDay();
+                break;
+
+            case 'weekly':
+                $date = Carbon::parse(
+                    $request->input('date', $now->toDateString())
+                );
+
+                $start = $date->copy()->startOfWeek(Carbon::MONDAY);
+                $end = $date->copy()->endOfWeek(Carbon::SUNDAY);
+                break;
+
+            case 'monthly':
+                $month = (int) $request->input('month', $now->month);
+                $year = (int) $request->input('year', $now->year);
+
+                $start = Carbon::createFromDate($year, $month, 1)->startOfMonth();
+                $end = $start->copy()->endOfMonth();
+                break;
+
+            case 'yearly':
+                $year = (int) $request->input('year', $now->year);
+
+                $start = Carbon::createFromDate($year, 1, 1)->startOfYear();
+                $end = $start->copy()->endOfYear();
+                break;
+
+            case 'custom':
+                $start = Carbon::parse($request->input('start_date'))->startOfDay();
+                $end = Carbon::parse($request->input('end_date'))->endOfDay();
+                break;
+
+            default:
+                abort(400, 'Invalid report period.');
+        }
+
+        return [
+            'period' => $period,
+            'start' => $start,
+            'end' => $end,
+        ];
+    }
+
+    /**
+     * Build report data shared by the report, print and CSV pages.
+     */
+    private function buildReport(Request $request): array
+    {
+        $range = $this->resolvePeriod($request);
+
+        $start = $range['start'];
+        $end = $range['end'];
+
+        $ordersQuery = Order::query()
+            ->whereBetween('created_at', [$start, $end]);
+
+        $totalOrders = (clone $ordersQuery)->count();
+
+        $totalSales = (clone $ordersQuery)
+            ->whereRaw('LOWER(status) != ?', ['cancelled'])
+            ->sum('total');
+
+        $statusCounts = (clone $ordersQuery)
+            ->selectRaw('LOWER(status) as order_status, COUNT(*) as total')
+            ->groupBy('order_status')
+            ->pluck('total', 'order_status');
+
+        $soldProducts = DB::table('order_items as oi')
+            ->join('orders as o', 'o.id', '=', 'oi.order_id')
+            ->whereBetween('o.created_at', [$start, $end])
+            ->whereRaw('LOWER(o.status) != ?', ['cancelled'])
+            ->sum('oi.quantity');
+
+        $productSales = DB::table('order_items as oi')
+            ->join('orders as o', 'o.id', '=', 'oi.order_id')
+            ->join('products as p', 'p.id', '=', 'oi.product_id')
+            ->whereBetween('o.created_at', [$start, $end])
+            ->whereRaw('LOWER(o.status) != ?', ['cancelled'])
+            ->select(
+                'p.id',
+                'p.name',
+                DB::raw('SUM(oi.quantity) as sold_quantity'),
+                DB::raw('SUM(oi.subtotal) as sales_total')
+            )
+            ->groupBy('p.id', 'p.name')
+            ->orderByDesc('sold_quantity')
+            ->get();
+
+        $orders = (clone $ordersQuery)
+            ->with('items.product')
+            ->latest('created_at');
+
+        return [
+            'period' => $range['period'],
+            'start' => $start,
+            'end' => $end,
+            'totalOrders' => $totalOrders,
+            'totalSales' => $totalSales,
+            'pendingOrders' => (int) $statusCounts->get('pending', 0),
+            'processingOrders' => (int) $statusCounts->get('processing', 0),
+            'shippedOrders' => (int) $statusCounts->get('shipped', 0),
+            'completedOrders' => (int) $statusCounts->get('completed', 0),
+            'cancelledOrders' => (int) $statusCounts->get('cancelled', 0),
+            'soldProducts' => (int) $soldProducts,
+            'productSales' => $productSales,
+            'ordersQuery' => $orders,
+        ];
+    }
+
+    /**
+     * Main report page.
+     */
+    public function index(Request $request)
+    {
+        $report = $this->buildReport($request);
+
+        $orders = (clone $report['ordersQuery'])
+            ->paginate(25)
+            ->withQueryString();
+
+        return view('admin.order-reports', array_merge($report, [
+            'orders' => $orders,
+        ]));
+    }
+
+    /**
+     * Excel-compatible CSV export.
+     */
+    public function exportCsv(Request $request)
+    {
+        $report = $this->buildReport($request);
+
+        $filename = 'order-report-' .
+            $report['start']->format('Y-m-d') . '-to-' .
+            $report['end']->format('Y-m-d') . '.csv';
+
+        $query = clone $report['ordersQuery'];
+
+        return response()->streamDownload(function () use ($query) {
+            $output = fopen('php://output', 'w');
+
+            // UTF-8 BOM helps Excel display text correctly.
+            fwrite($output, "\xEF\xBB\xBF");
+
+            fputcsv($output, [
+                'Order ID',
+                'Customer Name',
+                'Phone',
+                'Email',
+                'Order Date',
+                'Payment Method',
+                'Status',
+                'Products',
+                'Total Amount',
+            ]);
+
+            $query->chunkById(500, function ($orders) use ($output) {
+                foreach ($orders as $order) {
+                    $productNames = $order->items
+                        ->map(function ($item) {
+                            $name = $item->product->name
+                                ?? 'Product #' . $item->product_id;
+
+                            return $name . ' x ' . $item->quantity;
+                        })
+                        ->implode('; ');
+
+                    fputcsv($output, [
+                        $order->id,
+                        $order->customer_name,
+                        $order->phone,
+                        $order->email,
+                        optional($order->created_at)->format('Y-m-d H:i:s'),
+                        $order->payment_method,
+                        $order->status,
+                        $productNames,
+                        $order->total,
+                    ]);
+                }
+            });
+
+            fclose($output);
+        }, $filename, [
+            'Content-Type' => 'text/csv; charset=UTF-8',
+        ]);
+    }
+
+    /**
+     * Print-friendly report page for saving as PDF.
+     */
+    public function print(Request $request)
+    {
+        $report = $this->buildReport($request);
+
+        $orders = (clone $report['ordersQuery'])->get();
+
+        return view('admin.order-reports-print', array_merge($report, [
+            'orders' => $orders,
+        ]));
+    }
+}

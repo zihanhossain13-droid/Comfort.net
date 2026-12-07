@@ -1,0 +1,39 @@
+﻿<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    public function up(): void
+    {
+        Schema::table('products', function (Blueprint $table) {
+            $table->unsignedBigInteger('variant_group_id')
+                ->nullable()
+                ->after('id');
+
+            $table->string('variant_color')
+                ->nullable()
+                ->after('variant_group_id');
+
+            $table->string('variant_image')
+                ->nullable()
+                ->after('variant_color');
+
+            $table->index('variant_group_id');
+        });
+    }
+
+    public function down(): void
+    {
+        Schema::table('products', function (Blueprint $table) {
+            $table->dropIndex(['variant_group_id']);
+            $table->dropColumn([
+                'variant_group_id',
+                'variant_color',
+                'variant_image',
+            ]);
+        });
+    }
+};

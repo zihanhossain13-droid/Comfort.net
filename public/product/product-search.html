@@ -1,0 +1,1230 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="ie=edge" http-equiv="X-UA-Compatible"/>
+<meta content="" name="keywords"/>
+<meta content="" name="description"/>
+<meta content="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSSaw5Z7mzPKPsGJpJ1o6tWUo4V866LMFYDpQ&amp;s" property="og:image"/>
+<meta content="#" name="csrf-token"/>
+<title>SEARCH PRODUCTS</title>
+<link href="../images/favicon.png" rel="icon" type="image/png"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
+<link href="../frontend/assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet"/>
+<link href="../frontend/assets/vendor/slider/slider.css" rel="stylesheet"/>
+<link href="../frontend/assets/vendor/select2/css/select2-bootstrap.css" rel="stylesheet"/>
+<link href="../frontend/assets/vendor/select2/css/select2.min.css" rel="stylesheet"/>
+<link href="../frontend/assets/vendor/fontawesome/css/all.min.css" rel="stylesheet"/>
+<link href="../frontend/assets/vendor/icofont/icofont.min.css" rel="stylesheet"/>
+<link href="../styles/swiper-bundle.min.css" rel="stylesheet"/>
+<link href="../frontend/assets/vendor/owl-carousel/owl.carousel.css" rel="stylesheet"/>
+<link href="../frontend/assets/vendor/owl-carousel/owl.theme.css" rel="stylesheet"/>
+<link href="../frontend/assets/vendor/animate/animate.min.css" rel="stylesheet"/>
+<link href="../frontend/assets/vendor/animate/animate.css" rel="stylesheet"/>
+<link href="../frontend/assets/vendor/ekko-lightbox/ekko-lightbox.css" rel="stylesheet"/>
+<link href="../frontend/assets/vendor/magnify/magnific-popup.min.css" rel="stylesheet"/>
+<link href="../frontend/assets/vendor/whatsapp/floating-wpp.min.css" rel="stylesheet"/>
+<link href="../styles/toastr.min.css" rel="stylesheet"/>
+<link href="../frontend/assets/css/style.css?v=20261012-mobile-signup-1" rel="stylesheet">
+</link>
+
+</head>
+<body>
+<div id="preloader">
+<div class="intro-banner-vdo-play-btn violetBg">
+<span class="ripple violetBg"></span>
+<span class="ripple violetBg"></span>
+<span class="ripple violetBg"></span>
+</div>
+</div>
+<style>
+  .navbar_lists .list-group-item {
+      padding: 0.5rem 1rem;
+  }
+  .navbar_lists .search-navbar-lists {
+    top: 55px;
+  }
+  .navbar_lists .search-navbar-lists .list-group-item:first-child {
+    border-top-left-radius: 0;
+    border-top-right-radius: 0;
+    border-top: none;
+  }
+  /* .top-search:focus-within {
+    border: 1px solid #4904ca;
+    border-radius: 50px;
+  } */
+</style>
+
+</div>
+<div class="search_navbar_items" id="search_products">
+<div class="container my-4">
+<div class="section-heading underline-shape">
+<h4 class="mt-0 mb-2 text-dark font-weight-normel">SEARCH PRODUCTS</h4>
+</div>
+<div class="row justify-content-end">
+<div class="">
+<p class="text-dark mt-3 mb-0 mr-2"><strong><span id="search-results-count">Loading products...</span></strong></p>
+</div>
+</div>
+<hr/>
+<div class="row" id="search-products-wrapper"></div>
+<div class="row py-5 justify-content-center">
+<button class="btn btn-outline-primary btn-lg load-more-data" id="load_more_button" style="display:none">Load More...</button>
+</div>
+</div>
+</div>
+<a class="contact-page mr-3 d-none d-md-none d-lg-none" href="#/contact-us" target="_blank" title="Click To Go Contact Page">
+<i class="fas fa-phone fa-flip-horizontal"></i>
+</a>
+<a class="whatsapp-chat mr-3 d-none d-md-none d-lg-none" href="all-products.html" target="_blank" title="Click To Go Whatsapp">
+<i class="fab fa-whatsapp"></i>
+</a>
+<a class="facebook-web mr-3 d-none d-md-none d-lg-none" href="https://www.facebook.com/" target="_blank" title="Click To Go Facebook">
+<i class="fab fa-facebook-f"></i>
+</a>
+
+
+
+
+<div class="cart-sidebar">
+<div class="cart-sidebar-header">
+<h5>
+        My Cart <span class="text-info">(5 item)</span> <a class="float-right cart-close" data-toggle="offcanvas" href="#"><i class="icofont icofont-close-line"></i>
+</a>
+</h5>
+</div>
+<div class="cart-sidebar-body">
+<div class="cart-list-product">
+<a class="float-right remove-cart" href="#"><i class="icofont icofont-close-circled"></i></a>
+<img alt="" class="img-fluid" src="#"/>
+<span class="badge badge-success">50% OFF</span>
+<h5><a href="#">Premium Series</a></h5>
+<p class="f-14 mb-0 text-dark float-right">৳135.00 <del class="small text-secondary">৳500.00 </del>
+</p>
+<span class="count-number float-left">
+<button class="btn btn-outline-secondary btn-sm left dec"> <i class="icofont-minus"></i> </button>
+<input class="count-number-input" readonly="" type="text" value="1"/>
+<button class="btn btn-outline-secondary btn-sm right inc"> <i class="icofont-plus"></i> </button>
+</span>
+</div>
+<div class="cart-list-product">
+<a class="float-right remove-cart" href="#"><i class="icofont icofont-close-circled"></i></a>
+<img alt="" class="img-fluid" src="#"/>
+<span class="badge badge-danger">55% OFF</span>
+<h5><a href="#">Aram Bolster</a></h5>
+<p class="f-14 mb-0 text-dark float-right">৳250.00 <del class="small text-secondary">৳500.00 </del>
+<span class="bg-info rounded-sm pl-1 ml-1 pr-1 text-white small">NEW</span>
+</p>
+<span class="count-number float-left">
+<button class="btn btn-outline-secondary btn-sm left dec"> <i class="icofont-minus"></i> </button>
+<input class="count-number-input" readonly="" type="text" value="1"/>
+<button class="btn btn-outline-secondary btn-sm right inc"> <i class="icofont-plus"></i> </button>
+</span>
+</div>
+<div class="cart-list-product">
+<a class="float-right remove-cart" href="#"><i class="icofont icofont-close-circled"></i></a>
+<img alt="" class="img-fluid" src=""/>
+<span class="badge badge-info">NEW</span>
+<h5><a href="#">Elegance</a></h5>
+<p class="f-14 mb-0 text-dark float-right">৳900.00 <del class="small text-secondary">৳500.00 </del>
+<span class="bg-danger rounded-sm pl-1 ml-1 pr-1 text-white small"> 50% OFF</span>
+</p>
+<span class="count-number float-left">
+<button class="btn btn-outline-secondary btn-sm left dec"> <i class="icofont-minus"></i> </button>
+<input class="count-number-input" readonly="" type="text" value="1"/>
+<button class="btn btn-outline-secondary btn-sm right inc"> <i class="icofont-plus"></i> </button>
+</span>
+</div>
+<div class="cart-list-product">
+<a class="float-right remove-cart" href="#"><i class="icofont icofont-close-circled"></i></a>
+<img alt="" class="img-fluid" src=""/>
+<span class="badge badge-danger">NEW</span>
+<h5><a href="#">Aram Pillow</a></h5>
+<p class="f-14 mb-0 text-dark float-right">৳135.00 <del class="small text-secondary">৳500.00 </del>
+<span class="bg-danger rounded-sm pl-1 ml-1 pr-1 text-white small"> 50% OFF</span>
+</p>
+<span class="count-number float-left">
+<button class="btn btn-outline-secondary btn-sm left dec"> <i class="icofont-minus"></i> </button>
+<input class="count-number-input" readonly="" type="text" value="1"/>
+<button class="btn btn-outline-secondary btn-sm right inc"> <i class="icofont-plus"></i> </button>
+</span>
+</div>
+<div class="cart-list-product">
+<a class="float-right remove-cart" href="#"><i class="icofont icofont-close-circled"></i></a>
+<img alt="" class="img-fluid" src=""/>
+<span class="badge badge-info">NEW</span>
+<h5><a href="#">Executive</a></h5>
+<p class="f-14 mb-0 text-dark float-right">৳135.00 <del class="small text-secondary">৳500.00 </del>
+<span class="bg-danger rounded-sm pl-1 ml-1 pr-1 text-white small"> 50% OFF</span>
+</p>
+<span class="count-number float-left">
+<button class="btn btn-outline-secondary btn-sm left dec"> <i class="icofont-minus"></i> </button>
+<input class="count-number-input" readonly="" type="text" value="1"/>
+<button class="btn btn-outline-secondary btn-sm right inc"> <i class="icofont-plus"></i> </button>
+</span>
+</div>
+</div>
+<div class="cart-sidebar-footer">
+<div class="cart-store-details">
+<p>Sub Total <strong class="float-right">৳900.69</strong></p>
+<p>Delivery Charges <strong class="float-right text-danger">+ ৳29.69</strong></p>
+<h6>Your total savings <strong class="float-right text-danger">৳55 (42.31%)</strong></h6>
+</div>
+<a href="#"><button class="btn btn-primary btn-lg btn-block text-left" type="button"><span class="float-left"><i class="icofont icofont-cart"></i> Proceed to Checkout </span><span class="float-right"><strong>৳1200.69</strong> <span class="icofont icofont-bubble-right"></span></span></button></a>
+</div>
+</div>
+
+
+<div class="social-icon-container d-none">
+<div class="media-icons">
+<a data-toggle="offcanvas" href="#">
+<i class="icofont-cart"></i><span class="badge badge-light cart-badge"><strong>5</strong></span>
+<span class="tooltip" style="color: #4267b2">See Products</span>
+</a>
+</div>
+</div>
+<script src="../frontend/assets/vendor/jquery/jquery.min.js" type="text/javascript"></script>
+<script src="../scripts/jquery-ui.js" type="text/javascript"></script>
+<script src="../frontend/assets/vendor/bootstrap/js/bootstrap.bundle.min.js" type="text/javascript"></script>
+<script src="../frontend/assets/vendor/select2/js/select2.full.min.js" type="text/javascript"></script>
+<script src="../frontend/assets/vendor/owl-carousel/owl.carousel.js" type="text/javascript"></script>
+<script src="../frontend/assets/vendor/slider/slider.js" type="text/javascript"></script>
+<script src="../scripts/swiper-bundle.min.js"></script>
+<script src="../frontend/assets/vendor/scrollup/jquery.scrollUp.min.js" type="text/javascript"></script>
+<script src="../frontend/assets/vendor/animate/wow.min.js" type="text/javascript"></script>
+<script src="../frontend/assets/vendor/jquery/jquery.fillcolor.js" type="text/javascript"></script>
+<script src="../frontend/assets/vendor/magnify/extm.min.js" type="text/javascript"></script>
+<script src="../frontend/assets/vendor/magnify/jquery.magnific-popup.min.js" type="text/javascript"></script>
+<script src="../frontend/assets/vendor/ekko-lightbox/ekko-lightbox.min.js" type="text/javascript"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.googlemap/1.5.1/jquery.googlemap.min.js"></script>
+<script src="../frontend/assets/js/custom.js?v=20261031-product-url-fix-1" type="text/javascript"></script>
+<script src="../frontend/assets/js/hc-offcanvas-nav0235.js" type="text/javascript"></script>
+<script src="../frontend/assets/vendor/whatsapp/floating-wpp.min.js" type="text/javascript"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/js/toastr.min.js"></script>
+<link href="../frontend/assets/css/demo6b00.css" rel="stylesheet"/>
+<script type="text/javascript">
+
+
+        // Start Preloader ... 
+            $(window).on('load', function (event) {
+                setTimeout(() => {
+                    $("#preloader").fadeOut();
+                    $("body").css({ "overflow": "visible" });
+                }, 200);
+            });
+        // End Preloader ...
+
+        // Category/Brand/All products wise products left sidebar size accrodion ... 
+        $(document).ready(function() {
+            $(window).resize(function(){
+                // console.log('resize called');
+                var width = $(window).width();
+                if(width <= 767){
+                    $('#collapseOne').removeClass('show').addClass('hide');
+                    $(".categorieses a").addClass('collapsed');
+                    $('#collapsetwo').removeClass('show').addClass('hide');
+                    $(".brander a").addClass('collapsed');
+                    // document.querySelector('card-body').classList.remove('product-short-desc');
+                    $('.card-body').removeClass('card-body-content');
+                }
+                else{
+                    $('#collapseOne').removeClass('hide').addClass('show');
+                    $(".categorieses a").removeClass('collapsed');
+                    $('#collapsetwo').removeClass('hide').addClass('show');
+                    $(".brander a").removeClass('collapsed');
+                    $('.card-body').addClass('card-body-content');
+                }
+            })
+            .resize();
+        });
+        $(document).ready(function() {
+            let dataToggle = $(".sizer a").attr("data-toggle");
+            let sizerHasShowClass = $( ".filters-card-header a" ).hasClass("show")
+            if(!sizerHasShowClass)
+            {
+                $(".sizer a").addClass('collapsed');
+            } else {
+                $(".sizer a").removeClass('collapsed');
+            }
+        });
+        // Category/Brand/All products wise products left sidebar size accrodion ... 
+
+        $(document).ready(function() {
+            // console.log($('.parent_cat:checked').attr())
+            // if($('.parent_cat:checked').attr('id'))
+            // {
+            //     console.log("checked")
+            // } else {
+            //     console.log("Not checked")
+            // }
+
+            // $('.parent_cat:checked').change(function() {
+            //     // console.log($(this).closest('.parent_cat').children('.child_cat'))
+            //     if($('.child_cat:checked').is(':checked'))
+            //     {
+            //         $('.child_cat:checked').each(function(index, value) {
+            //             // console.log(value)
+            //             $('#'+this.id).prop('checked', false)
+            //         });
+            //     } else {
+            //         $('.child_cat').each(function(index, value) {
+            //             console.log(value)
+            //             $('#'+this.id).prop('checked', true)
+            //         });
+            //     }
+            // })
+        });
+
+        function navbar_search_result_show() 
+        {
+            $('#auto_navbar_search_list').fadeIn();
+        }
+        function navbar_search_result_hide() 
+        {
+            $('#auto_navbar_search_list').fadeOut();
+            // $('#auto_search_list').html('').fadeOut();
+        }
+        $(document).ready(function() {
+            var search_url = "#/auto-complete-product-search";
+            $('input#search-txt').on('keyup', function() {
+                var search_name = $(this).val();
+                if ($(this).val().length == 0) {
+                    $("#auto_search_list .search-lists").html("");
+                    $("#auto_search_list .search-lists").slideUp();
+                } else {
+                    // $('#custom-search-input').css('border', '1px solid red')
+                    // $('#auto_search_list').show();
+                    $("#auto_search_list .search-lists").fadeIn();
+                    $.ajax({
+                        url: search_url,
+                        type: 'GET',
+                        data: {'_token': "DTVIzr34FEw5Y9npSGp808e0vSccjVZzz1Q9OtJE", 'search_title': search_name},
+                        success: function(response) {
+                            // $('#brand-items').css({'position': 'relative', 'z-index': '-99'});
+                            // $('.search-lists').css({'position': 'absolute', 'z-index': '999', 'cursor': 'pointer'});
+                            $('#auto_search_list').html(response.data).fadeIn();
+                            // $('#custom-search-input').css('border', '1px solid #red')
+                        }
+                    });
+                }
+            }).keyup();
+            $(document).on('click', '.search-list', function() {
+                var pro_title_txt = $(this).text();
+                $('#search-txt').val(pro_title_txt);
+                $('#auto_search_list').fadeOut('');
+                $('#brand-items').css({'position': 'relative'});
+            });
+            // $(document).on('click', '.search-list', function() {
+            //     $('#auto_search_list').html('');
+            // });
+        });
+        function search_result_show() 
+        {
+            $('#auto_search_list').fadeIn();
+        }
+        function search_result_hide() 
+        {
+            $('#auto_search_list').fadeOut();
+            // $('#auto_search_list').html('').fadeOut();
+            // $('#custom-search-input').css('border', '1px solid #E4E4E4')
+        }
+        // Autocomplete Search functionality...
+
+        $(document).ready(function() {
+            $(window).resize(function(){
+                // console.log('resize called');
+                var width = $(window).width();
+                if(width <= 991){
+                    $('#scrollUp').css('display', 'none');
+                }
+                else {
+                    // Start ScrollUp ... 
+                    $.scrollUp({
+                        scrollName: 'scrollUp',
+                        topDistance: '100',
+                        topSpeed: 1000,
+                        animation: 'fade',
+                        animationInSpeed: 500,
+                        animationOutSpeed: 500,
+                        scrollText: '<i class="fas fa-angle-up fa-beat-fade"></i>',
+                        activeOverlay: false,
+                    });
+                    // End ScrollUp ... 
+                    // $('#scrollUp').css({'display': 'inline'});
+                }
+            })
+            .resize();
+        });
+
+        (function ($) {
+            // $('.js-fillcolor').fillColor();
+
+            // WOW js initialize ... 
+            new WOW().init(); 
+            // WOW js initialize ... 
+
+            // Start Navbar menu Top fixed ... 
+            // document.addEventListener("DOMContentLoaded", function () {
+                window.addEventListener('scroll', function () {
+                    if (window.scrollY > 100) {
+                        document.getElementById('navbarTop').classList.add('fixed-top');
+                        // add padding top to show content behind navbar
+                        navbar_height = document.querySelector('.navbar').offsetHeight;
+                        document.body.style.paddingTop = navbar_height + 'px';
+                        $("#scrollUp i").addClass('animate__animated animate__flash animate__infinite animate__slower animate_scrollup');
+                        $(".contact-page").removeClass('d-lg-none');
+                        $(".contact-page").addClass('d-lg-block');
+                        $(".whatsapp-chat").removeClass('d-lg-none');
+                        $(".whatsapp-chat").addClass('d-lg-block');
+                        $(".whatsapp-chat").removeClass('d-lg-none');
+                        $(".blantershow-chat").addClass('d-lg-block');
+                        $(".facebook-web").removeClass('d-lg-none');
+                        $(".facebook-web").addClass('d-lg-block');
+                    } else {
+                        document.getElementById('navbarTop').classList.remove('fixed-top');
+                        // remove padding top from body
+                        document.body.style.paddingTop = '0';
+                        $("#scrollUp i").removeClass('animate__animated animate__flash animate__infinite animate__slower animate_scrollup');
+                        $(".contact-page").removeClass('d-lg-block');
+                        $(".contact-page").addClass('d-lg-none');
+                        $(".whatsapp-chat").removeClass('d-lg-block');
+                        $(".whatsapp-chat").addClass('d-lg-none');
+                        $(".blantershow-chat").removeClass('d-lg-block');
+                        $(".blantershow-chat").addClass('d-lg-none');
+                        $(".facebook-web").removeClass('d-lg-block');
+                        $(".facebook-web").addClass('d-lg-none');
+                    }
+
+                    // if (window.scrollY > 350) {
+                    //     document.getElementById('social-icon').classList.add('d-block');
+                    // } else {
+                    //     document.getElementById('social-icon').classList.remove('d-block');
+                    // }
+
+                });
+
+            // });
+            // End Navbar menu Top fixed ...
+
+            // Footer Update Year ... 
+            const nDate = new Date();
+            let year = nDate.getFullYear();
+            let time = nDate.toLocaleTimeString();
+            document.getElementById("footerDate").innerHTML = year;
+            // document.getElementById("whatsapp-time").innerHTML = time;
+            // Footer Update Year ... 
+
+            var $main_nav = $('#main-nav');
+            var $toggle = $('.toggle');
+
+            var defaultOptions = {
+                disableAt: false,
+                customToggle: $toggle,
+                levelSpacing: 40,
+                navTitle: 'All Categories',
+                levelTitles: true,
+                levelTitleAsBack: true,
+                pushContent: '#container',
+                insertClose: 2
+            };
+
+            // Call our plugin ...
+            var Nav = $main_nav.hcOffcanvasNav(defaultOptions);
+
+            // Add new items to original nav ...
+            $main_nav.find('li.add').children('a').on('click', function () {
+            var $this = $(this);
+            var $li = $this.parent();
+            var items = eval('(' + $this.attr('data-add') + ')');
+
+            $li.before('<li class="new"><a href="#">' + items[0] + '</a></li>');
+
+            items.shift();
+
+            if (!items.length) {
+                $li.remove();
+            }
+            else {
+                $this.attr('data-add', JSON.stringify(items));
+            }
+
+            Nav.update(true);
+            });
+
+            // Demo settings update ...
+            const update = (settings) => {
+                if (Nav.isOpen()) {
+                    Nav.on('close.once', function () {
+                    Nav.update(settings);
+                    Nav.open();
+                    });
+
+                    Nav.close();
+                }
+                else {
+                    Nav.update(settings);
+                }
+            };
+
+            $('.actions').find('a').on('click', function (e) {
+                e.preventDefault();
+
+                var $this = $(this).addClass('active');
+                var $siblings = $this.parent().siblings().children('a').removeClass('active');
+                var settings = eval('(' + $this.data('demo') + ')');
+
+                update(settings);
+                });
+
+                $('.actions').find('input').on('change', function () {
+                var $this = $(this);
+                var settings = eval('(' + $this.data('demo') + ')');
+
+                if ($this.is(':checked')) {
+                    update(settings);
+                }
+                else {
+                    var removeData = {};
+                    $.each(settings, function (index, value) {
+                        removeData[index] = false;
+                    });
+
+                    update(removeData);
+                }
+            });
+
+
+
+
+
+        })(jQuery);
+
+        
+
+        $(document).ready(function () {
+            // Search items using navbar/header search box input fields ... 
+            function search_navbar_on_items(search_url) {
+                // $('.search_items').html('<div class="loading"><div id="loading"></div></div>');
+
+                var search_items = $("#search_navbar_input").val();
+                var _token = $('#navbar_search_csrf_token').val();
+
+                if (search_items.length > 0) {
+                    $.ajax({
+                        url: search_url,
+                        type: 'post',
+                        data: {search_items: search_items, _token: _token},
+                        success: function (data) {
+                            $('.search_navbar_items').html(data);
+                        },
+                        error: function (errors) {
+                            var errorRes = errors.responseJSON.errors;
+                            $(".search_navbar_items").html('Write Something');
+                        }
+                    });
+                } else {
+                    let pathname = $(location).attr('pathname');
+                    // window.history.replaceState(null, '', pathname);
+                    window.location.replace(pathname);
+                    // window.location.replace("/");
+                    // $(".search_items").html('Write Something');
+                }
+
+            }
+            // Search items using navbar/header search box input fields ... 
+
+            // Navbar Search input box ...
+            if ($("#search_navbar_input").length > 0) {
+                var search_url_1 = 'https://#/main_search';
+
+                $("#search_navbar_btn").on('click', function(e) {
+                    e.preventDefault();
+                    search_navbar_on_items(search_url_1);
+                });
+                $("#search_navbar_input").on("keyup", function () {
+                    search_navbar_on_items(search_url_1);
+                });
+                $("#search_navbar_input").on("change", function () {
+                    search_navbar_on_items(search_url_1);
+                });
+            }
+            // Navbar Search input box ...
+
+            function search_on_items(search_url) {
+                // $('.search_items').html('<div class="loading"><div id="loading"></div></div>');
+
+                var search_items = $("#search_input").val();
+                var _token = $('#search_csrf_token').val();
+
+                if (search_items.length > 0) {
+                    $.ajax({
+                        url: search_url,
+                        type: 'post',
+                        data: {search_items: search_items, _token: _token},
+                        success: function (data) {
+                            $('.search_items').html(data);
+                        },
+                        error: function (errors) {
+                            var errorRes = errors.responseJSON.errors;
+                            $(".search_items").html('Write Something');
+                        }
+                    });
+                } else {
+                    let pathname = $(location).attr('pathname');
+                    // window.history.replaceState(null, '', pathname);
+                    window.location.replace(pathname);
+                    // window.location.replace("/");
+                    // $(".search_items").html('Write Something');
+                }
+
+            }
+
+            if ($("#search_input").length > 0) {
+                var search_url_1 = 'https://#/main_search';
+
+                $("#search_btn").on('click', function(e) {
+                    e.preventDefault();
+                    search_on_items(search_url_1);
+                });
+                $("#search_input").on("keyup", function () {
+                    search_on_items(search_url_1);
+                });
+                $("#search_input").on("change", function () {
+                    search_on_items(search_url_1);
+                });
+            }
+
+            // $('body').on('click', '.search_paginations ul.pagination li a', function (e) {
+            //     e.preventDefault();
+            //     var pagination_link = $(this).attr('href');
+            //     search_on_items(pagination_link);
+            // });
+
+            // Search items using search modal box input fields ... 
+            function modal_search_on_items(modal_search_url) {
+                // $('.search_items').html('<div class="loading"><div id="loading"></div></div>');
+
+                var search_items = $("#search_inputs").val();
+                var _token = $('#search_csrf_token').val();
+
+                if (search_items.length > 0) {
+                    $.ajax({
+                        url: modal_search_url,
+                        type: 'post',
+                        data: {search_items: search_items, _token: _token},
+                        success: function (data) {
+                            $('.search_items').html(data);
+                        },
+                        error: function (errors) {
+                            var errorRes = errors.responseJSON.errors;
+                            // console.log(errorRes);
+                            $(".search_items").html('Write Something');
+                        }
+                    });
+                } else {
+                    let pathname = $(location).attr('pathname');
+                    // var pathname = window.location.pathname;
+                    window.location.replace(pathname);
+                    // window.location.replace("/");
+                    // $(".search_items").html('Write Something');
+                }
+
+            }
+            // Search items using search modal box input fields ... 
+
+            // Modal box Search input box ...
+            if ($("#search_inputs").length > 0) {
+                search_url_2 = 'https://#/main_search';
+
+                $("#search_btns").on('click', function(e) {
+                    e.preventDefault();
+                    modal_search_on_items(search_url_2);
+                });
+                $("#search_inputs").on("keyup", function () {
+                    modal_search_on_items(search_url_2);
+                });
+                $("#search_inputs").on("change", function () {
+                    modal_search_on_items(search_url_2);
+                });
+            }
+             // Modal box Search input box ...
+
+            // $('body').on('click', '.search_paginations ul.pagination li a', function (e) {
+            //     e.preventDefault();
+            //     var pagination_link_1 = $(this).attr('href');
+            //     modal_search_on_items(pagination_link_1);
+            // });
+
+        });
+
+        // Slider background effect js ...
+
+        // $(function () {
+        //     $('.js-fillcolor').fillColor();
+        // });
+
+        // $(function () {
+        //     $('img').primaryColor(function (color, colors) {
+        //         $(this)
+        //         .parents('.wrapper')
+        //         .css('background-color', 'rgb(' + color + ')')
+        //     });
+        // })
+
+
+        // $(".owl-carousel").on('changed.owl.carousel', function(e) {
+        //     console.log("sdfsdf");
+        // });
+
+        // $(document).ready(function() {
+        //     $(".owl-wrapper").on('change', '.owl-item', function(e) {
+        //         var rgb = getAverageRGB(document.getElementById('slider-img-1'));
+        //         var rgb2 = getAverageRGB(document.getElementById('slider-img-2'));
+        //         var rgb3 = getAverageRGB(document.getElementById('slider-img-3'));
+        //         var rgb4 = getAverageRGB(document.getElementById('slider-img-4'));
+        //         var rgb5 = getAverageRGB(document.getElementById('slider-img-5'));
+        //         if(rgb) {
+
+        //         } else if(rgb2) {
+        //         } else if(rgb3) {
+        //         } else if(rgb4) {
+        //         } else {
+        //         }
+        //     });
+        // });
+
+        function getAverageRGB(imgEl) {
+        
+            var blockSize = 5, // only visit every 5 pixels
+                defaultRGB = {r:0,g:0,b:0}, // for non-supporting envs
+                canvas = document.createElement('canvas'),
+                context = canvas.getContext && canvas.getContext('2d'),
+                data, width, height,
+                i = -4,
+                length,
+                rgb = {r:0,g:0,b:0},
+                count = 0;
+                
+            if (!context) {
+                return defaultRGB;
+            }
+            
+            height = canvas.height = imgEl.naturalHeight || imgEl.offsetHeight || imgEl.height;
+            width = canvas.width = imgEl.naturalWidth || imgEl.offsetWidth || imgEl.width;
+            
+            context.drawImage(imgEl, 0, 0);
+            
+            try {
+                data = context.getImageData(0, 0, width, height);
+            } catch(e) {
+                alert('x'); /* security error, img on diff domain */
+                return defaultRGB;
+            }
+            
+            length = data.data.length;
+            
+            while ( (i += blockSize * 4) < length ) {
+                ++count;
+                rgb.r += data.data[i];
+                rgb.g += data.data[i+1];
+                rgb.b += data.data[i+2];
+            }
+            
+            // ~~ used to floor values
+            rgb.r = ~~(rgb.r/count);
+            rgb.g = ~~(rgb.g/count);
+            rgb.b = ~~(rgb.b/count);
+            
+            return rgb;
+            
+        }
+
+        // $(document).ready(function() {
+        //         console.log(e.relatedTarget.id);
+        //         if(e.relatedTarget.id == 'slide_img_1'){
+        //                 $("#slider_bg").css('background-color', 'orange');
+        //         } else if(e.relatedTarget.id == 'slide_img_2'){
+        //             $("#slider_bg").css('background-color', 'green');
+        //         }
+
+        //     });
+        // });
+
+        // Slider background effect js ...
+
+        // magnifing plugin js ... 
+        $(function() {
+            $('.imgZoom').extm({
+                position: 'right',
+                rightPad: 30,
+                squareOverlay: true,
+                imageSrc: $(this).attr('src'),
+                lazy: true,
+                zoomLevel: 1,
+                zoomSize: 1600,
+            });
+        });
+        // magnifing plugin js ... 
+
+        // Homepage newsletter button click Newsletter modal popup ...
+        $(".pp-plane").on('click', function() {
+            document.querySelector(".modal-box").style.visibility = "visible";
+            document.querySelector(".fa-times").addEventListener("click", function() {
+                document.querySelector(".modal-box").style.visibility = "hidden";
+            });
+        });
+        // Homepage newsletter button click Newsletter modal popup ...
+
+
+        /* Whatsapp Chat Widget by www.bloggermix.com */
+        // $(document).on("click", "#send-it", function() {
+        //     var a = document.getElementById("chat-input");
+        //     if ("" != a.value) {
+        //         var b = $("#get-number").text(),
+        //         c = document.getElementById("chat-input").value,
+        //         d = "https://web.whatsapp.com/send",
+        //         e = b;
+        //         f = "&text=" + c;
+        //         if (/Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent))
+        //         var d = "whatsapp://send";
+        //         var g = d + "?phone=" + (window.CMFT_WHATSAPP || "+8801613615646") + e + f;
+        //         var g = d + "?phone=" + (window.CMFT_WHATSAPP || "+8801613615646");
+        //         window.open(g, "_blank");
+        //     }
+        // });
+        $(document).on("click", ".informasi", function() {
+            (document.getElementById("get-number").innerHTML = $(this).children(".my-number").text()),
+            $(".start-chat,.get-new").addClass("show").removeClass("hide"),
+            $(".home-chat,.head-home").addClass("hide").removeClass("show"),
+            (document.getElementById("get-nama").innerHTML = $(this).children(".info-chat").children(".chat-nama").text()),
+            (document.getElementById("get-label").innerHTML = $(this).children(".info-chat").children(".chat-label").text());
+        });
+        // $(document).on("click", ".close-chat", function() {
+        //     $("#whatsapp-chat").addClass("hide").removeClass("show");
+        // });
+        // $(document).on("click", ".blantershow-chat", function() {
+        //     $("#whatsapp-chat").addClass("show").removeClass("hide");
+        // });
+
+        // Web Version Whatsapp chat box with function ... 
+        $(document).ready(function() {
+            function Confirm(title, msg, $true, $false, action) {
+                var $content =  "<div class='dialog-ovelay fadeIn'>" +
+                                "<div class='dialog zoomIn'><header>" +
+                                " <h3> " + title + " </h3> " +
+                                "<i class='fa fa-close'></i>" +
+                            "</header>" +
+                            "<div class='dialog-msg'>" +
+                                " <p> " + msg + " </p> " +
+                            "</div>" +
+                            "" +
+                        "</div>" +
+                        "</div>";
+                
+                $('body').prepend($content);
+                
+                $('body').off('click', '.doAction');
+                $('body').on('click', '.doAction', function () {
+                    $(this).parents('.dialog-ovelay').find('.dialog').removeClass('zoomIn').addClass('zoomOut');
+                    $(this).parents('.dialog-ovelay').fadeOut(function () {
+                        $(this).remove();
+                    });
+                    action();
+                });
+                
+                $('.cancelAction, .fa-close').click(function () {
+                    $(this).parents('.dialog-ovelay').find('.dialog').removeClass('zoomIn').addClass('zoomOut');
+                    $(this).parents('.dialog-ovelay').fadeOut(function () {
+                        $(this).remove();
+                    });
+                });
+            }
+            /*End Confirm Box*/
+            
+            $('.blantershow-chat').click(function () {
+                window.open("https://#/contact-us", "_blank");
+                // Confirm('Whatsapp Chat', ' Are you sure you want to WhatsApp chat with  Comfort?', '<<', 'Cancel', function () {
+                //     window.open("https://#/contact-us", "_blank");
+                //     // window.location.href = "https://#/contact-us";
+                // });
+            });
+        });
+        // Web Version Whatsapp chat box with function ...
+         
+        // Video Image popup lightbox ... 
+        $(document).ready(function () {
+            // $(document).delegate('*[data-toggle="lightbox"]', 'click', function(event) {
+            //     event.preventDefault();
+            //     $(this).ekkoLightbox();
+            // });
+            $('.popup-youtube').magnificPopup({
+                type: 'iframe'
+            });
+        });
+        // Video Image popup lightbox ...
+
+        // Product search filter ...
+        // $(document).ready(function () {
+        //     var selected_cat_id = $('.common_selector.category:checked').val();
+        //     var search_url = 'https://#/product_search_data';
+        //     filter_data(search_url);
+
+        //     $('body').on('click', '.pagination a', function (e) {
+        //         e.preventDefault();
+        //         var url_1 = $(this).attr('href');
+        //         filter_data(url_1);
+        //     });
+
+        //     function filter_data(url) {
+        //         $('.row .paginations').html('<div id="loading"></div>');
+        //         var action = 'fetch_data';
+        //         var minimum_price = $('#hidden_minimum_price').val();
+        //         var maximum_price = $('#hidden_maximum_price').val();
+        //         var brand = get_filter('brand');
+        //         var category = get_filter('category');
+        //         var size = get_filter('size');
+        //         var color = get_filter('color');
+        //         var onChangeProductFilter = $('.orderByPrice').val();
+        //         var limitProduct = $('.limitProduct').val();
+        //         $.ajax({
+        //             url: url,
+        //             method: "get",
+        //             data: {
+        //                 action: action,
+        //                 minimum_price: minimum_price,
+        //                 maximum_price: maximum_price,
+        //                 brand: brand,
+        //                 category: category,
+        //                 size: size,
+        //                 color: color,
+        //                 onChangeProductFilter: onChangeProductFilter,
+        //                 limitProduct: limitProduct,
+        //             },
+        //             success: function (data) {
+        //                 $('#ajax_view_product_list').html(data);
+                            // $("html, body").animate({ scrollTop: $('.shop-head').offset().top }, 200);
+        //             }
+        //         });
+        //     }
+
+        //     function get_filter(class_name) {
+        //         var filter = [];
+        //         $('.' + class_name + ':checked').each(function () {
+        //             filter.push($(this).val()); 
+        //         });
+        //         return filter;
+
+        //     }
+
+        //     $('.common_selector').click(function () {
+        //         url = 'https://#/product_search_data';
+        //         filter_data(url);
+        //     });
+            
+        //     $('.orderByPrice').on('change', function () {
+        //         url = 'https://#/product_search_data';
+        //         filter_data(url);
+        //     });
+        // //    $('.common_selector').on('change', function () {
+        // //        var orderByPrice = $('.orderByPrice').val();
+        // //        var limitProduct = $('.limitProduct').val();
+        // //        url = 'https://#/product_search_data';
+        // //        filter_data(url);
+        // //    });
+        //     $('.slider-range-price').slider({
+        //         range: true,
+        //         min: 0,
+        //         max: 10,
+        //         values: [0,10],
+        //         step: 100,
+        //         stop: function (event, ui) {
+        //             $('.amount-range-price').html(ui.values[0] + ' - ' + ui.values[1]);
+        //             $('#hidden_minimum_price').val(ui.values[0]);
+        //             $('#hidden_maximum_price').val(ui.values[1]);
+        //             url = 'https://#/product_search_data';
+        //             filter_data(url);
+        //         }
+        //     });
+
+        // });
+        // Product search filter ...
+
+        // Scrolling left side facebook icon ...
+        $(document).ready(function() {
+            window.addEventListener('scroll', function () {
+                if (window.scrollY > 350) {
+                    document.getElementById('social-icon').classList.add('d-block');
+                } else {
+                    document.getElementById('social-icon').classList.remove('d-block');
+                }          
+            });
+        });
+        // Scrolling left side facebook icon ...
+
+        $(document).ready(function() {
+            $('.media-icons a').on('click', function() {
+                $('.top-search').css('z-index', '9')
+            });
+            $('.cart-close').on('click', function() {
+                $('.top-search').css('z-index', '99')
+            });
+            
+
+        });
+
+    </script>
+
+<script>
+        window.setTimeout(function () {
+            $(".s_w_message").fadeTo(500, 0).slideUp(500, function () {
+                $(this).remove();
+            });
+        }, 4000);
+    </script>
+<script type="text/javascript">
+function handleSearchProductByNavbarButtomClick()
+{
+    var input = document.getElementById('search-navbar-txt');
+    if (input) input.dispatchEvent(new Event('input', { bubbles: true }));
+}
+</script>
+<script id="database-product-search">
+$(function () {
+    var $results = $('#search-products-wrapper');
+    var $count = $('#search-results-count');
+    var $loadMore = $('#load_more_button');
+    var page = 1;
+    var total = 0;
+    var loaded = 0;
+    var loading = false;
+    var searchTimer;
+    var activeRequest;
+    var requestVersion = 0;
+
+    function imageUrl(image) {
+        var value = String(image || '').trim();
+        if (!value) return '../images/logo.jpg';
+        if (/^(https?:)?\/\//i.test(value)) return value;
+        if (/^[a-z]:[\\/]/i.test(value)) {
+            var normalized = value.replace(/\\/g, '/');
+            var directory = /(?:^|\/)storage\/uploads\//i.test(normalized) ? '../storage/uploads/' : '../images/';
+            value = normalized.split('/').pop();
+            return directory + encodeURIComponent(value);
+        }
+        return '../' + value.replace(/^\/+/, '');
+    }
+
+    function productCard(product) {
+        var column = document.createElement('div');
+        column.className = 'col-6 col-md-3';
+
+        var card = document.createElement('div');
+        card.className = 'card list-item bg-white rounded overflow-hidden position-relative shadow-sm';
+
+        var detail = '../product/' + encodeURIComponent(product.slug || '') + '.html';
+        var imageLink = document.createElement('a');
+        imageLink.className = 'img-hover-zoom-n-brightness';
+        imageLink.href = detail;
+
+        var image = document.createElement('img');
+        image.className = 'card-img-top bg-light';
+        image.alt = product.name || 'Product';
+        image.src = imageUrl(product.image);
+        image.onerror = function () {
+            image.onerror = null;
+            image.src = '../images/logo.jpg';
+        };
+        imageLink.appendChild(image);
+
+        ['one', 'two', 'three', 'four'].forEach(function (className) {
+            var overlay = document.createElement('span');
+            overlay.className = className;
+            imageLink.appendChild(overlay);
+        });
+
+        var body = document.createElement('div');
+        body.className = 'card-body d-flex flex-column justify-content-between align-items-stretch';
+
+        var title = document.createElement('div');
+        title.className = 'card-body-title';
+        var nameLink = document.createElement('a');
+        nameLink.href = detail;
+        var name = document.createElement('h6');
+        name.className = 'card-title mb-2';
+        name.textContent = product.name || 'Product';
+        nameLink.appendChild(name);
+        title.appendChild(nameLink);
+
+        var price = document.createElement('div');
+        price.className = 'cmft-product-price';
+        price.textContent = '৳ ' + Number(product.price || 0).toLocaleString('en-BD', { maximumFractionDigits: 2 });
+        title.appendChild(price);
+
+        var explore = document.createElement('a');
+        explore.className = 'cmft-btn-explore';
+        explore.href = detail;
+        explore.innerHTML = '<i class="fas fa-eye"></i> Explore';
+
+        var buyNow = document.createElement('a');
+        buyNow.className = 'cmft-btn-buynow cmft-buy-now';
+        buyNow.href = '#';
+        buyNow.dataset.productSlug = product.slug || '';
+        buyNow.dataset.productId = product.id || '';
+        buyNow.innerHTML = '<i class="fas fa-bolt"></i> Buy Now';
+
+        var buttonGroup = document.createElement('div');
+        buttonGroup.className = 'cmft-btn-group';
+        buttonGroup.append(explore, buyNow);
+
+        var addToCart = document.createElement('a');
+        addToCart.className = 'cmft-btn-cart cmft-add-to-cart';
+        addToCart.href = '#';
+        addToCart.dataset.productSlug = product.slug || '';
+        addToCart.dataset.productId = product.id || '';
+        addToCart.innerHTML = '<i class="fas fa-shopping-cart"></i> Add to Cart';
+
+        var actions = document.createElement('div');
+        actions.className = 'card-body-link';
+        actions.append(buttonGroup, addToCart);
+
+        body.append(title, actions);
+        card.appendChild(imageLink);
+        card.appendChild(body);
+        column.appendChild(card);
+        return column;
+    }
+
+    function updateCount() {
+        $count.text('Showing ' + loaded + ' items of ' + total + ' results.');
+    }
+
+    function loadProducts(nextPage, append) {
+        if (loading) return;
+        loading = true;
+        page = nextPage;
+        if (!append) {
+            loaded = 0;
+            $results.empty().append(
+                $('<div>', { class: 'col-12 text-center py-4 text-muted' }).text('Loading products...')
+            );
+            $loadMore.hide();
+        } else {
+            $loadMore.prop('disabled', true).text('Loading...');
+        }
+
+        if (activeRequest) activeRequest.abort();
+        activeRequest = new AbortController();
+        var currentRequestVersion = ++requestVersion;
+
+        var endpoint = new URL('../api/products', window.location.href);
+        endpoint.searchParams.set('page', String(nextPage));
+        endpoint.searchParams.set('per_page', '12');
+        endpoint.searchParams.set('hide_variants', '1');
+        var term = $('#search-navbar-txt').val().trim();
+        if (term) endpoint.searchParams.set('search', term);
+        else endpoint.searchParams.delete('search');
+
+        fetch(endpoint.toString(), {
+            headers: { Accept: 'application/json' },
+            signal: activeRequest.signal
+        }).then(function (response) {
+            if (!response.ok) throw new Error('Unable to load products (' + response.status + ').');
+            return response.json();
+        }).then(function (data) {
+            if (currentRequestVersion !== requestVersion) return;
+            var products = Array.isArray(data.data) ? data.data : [];
+            total = Number(data.total || 0);
+            loaded = append ? loaded + products.length : products.length;
+            if (!append) $results.empty();
+
+            if (!products.length && !append) {
+                $results.append(
+                    $('<div>', { class: 'col-12 text-center py-5 text-muted' }).text(
+                        term ? 'No products found matching your search.' : 'No products available.'
+                    )
+                );
+            } else {
+                products.forEach(function (product) {
+                    $results.append(productCard(product));
+                });
+            }
+
+            updateCount();
+            $loadMore.toggle(Boolean(data.next_page_url)).prop('disabled', false).text('Load More...');
+        }).catch(function (error) {
+            if (currentRequestVersion !== requestVersion) return;
+            if (error.name === 'AbortError') return;
+            console.error('Product search failed:', error);
+            if (!append) {
+                $results.empty().append(
+                    $('<div>', { class: 'col-12 text-center py-4 text-danger' }).text(
+                        'Products could not be loaded. Please try again.'
+                    )
+                );
+            }
+            $count.text('Unable to load product results.');
+            $loadMore.hide();
+        }).finally(function () {
+            if (currentRequestVersion === requestVersion) {
+                loading = false;
+                $loadMore.prop('disabled', false).text('Load More...');
+            }
+        });
+    }
+
+    function submitSearch(value) {
+        var term = value === undefined ? $('#search-navbar-txt').val().trim() : String(value).trim();
+        if (!term) {
+            window.location.href = 'all-products.html';
+            return;
+        }
+        $('#search-navbar-txt').val(term);
+        var url = new URL(window.location.href);
+        if (term) url.searchParams.set('search', term);
+        else url.searchParams.delete('search');
+        window.history.replaceState({}, '', url.toString());
+        if (activeRequest) activeRequest.abort();
+        loading = false;
+        loadProducts(1, false);
+    }
+
+    window.handleSearchProductByNavbarButtomClick = submitSearch;
+    $('#search-navbar-txt').off('keyup').on('input', function () {
+        if (!this.value.trim()) return;
+        window.clearTimeout(searchTimer);
+        searchTimer = window.setTimeout(submitSearch, 250);
+    }).on('keydown', function (event) {
+        if (event.key === 'Enter') {
+            event.preventDefault();
+            window.clearTimeout(searchTimer);
+            submitSearch();
+        }
+    });
+    $('form.top-search').off('submit').on('submit', function (event) {
+        event.preventDefault();
+        submitSearch();
+    });
+    $loadMore.off('click').on('click', function (event) {
+        event.preventDefault();
+        if (!loading) loadProducts(page + 1, true);
+    });
+
+    var params = new URLSearchParams(window.location.search);
+    var initialSearch = params.get('search') || params.get('search_products') || '';
+    if (!initialSearch.trim()) {
+        window.location.replace('all-products.html');
+        return;
+    }
+    $('#search-navbar-txt').val(initialSearch);
+    loadProducts(1, false);
+});
+</script>
+<script crossorigin="anonymous" data-cf-beacon='{"version":"2024.11.0","token":"0930c16da03c4d9ebd5d963adaa4778b","r":1,"spa":2}' integrity="sha512-iIg7k2xntmwu6/uSb5tpc/hySgZc4eoL31yB29W6tJFo2akwjPWcEqnCEdJvGexCL0KEQwVYv5BlowfhVz26hg==" src="https://static.cloudflareinsights.com/beacon.min.js/v31edd6df95cf4e85bb4c19e7a9bdbcba1788362987495" type="module"></script>
+
+
+<script src="../frontend/assets/js/ecommerce-integration.js"></script><script src="../scripts/purchase-flow.js?v=20261013-no-duplicate-1"></script>
+<script src="../frontend/assets/js/common-footer.js?v=20261008-footer-phone-2"></script>
+</body>
+</html>

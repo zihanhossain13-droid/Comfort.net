@@ -1,0 +1,24 @@
+#popular-products-swiper .swiper-slide {
+  height: auto !important;
+}
+
+#popular-products-swiper .swiper-slide > a {
+  display: block !important;
+  width: 100% !important;
+}
+
+#popular-products-swiper .swiper-slide img,
+#popular-products-swiper .swiper-slide > a > div {
+  width: 100% !important;
+  height: 200px !important;
+  min-height: 200px !important;
+  max-height: 200px !important;
+  object-fit: contain !important;
+  object-position: center !important;
+}
+
+#popular-products-swiper .swiper-slide > a > div {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}

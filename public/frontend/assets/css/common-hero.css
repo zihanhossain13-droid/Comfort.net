@@ -1,0 +1,90 @@
+#owl-carousel-one img {
+  width: 100%;
+  box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075) !important;
+}
+
+/* ===== Hero slider arrows: solid, centered, same size ===== */
+#owl-carousel-one .owl-buttons .owl-prev,
+#owl-carousel-one .owl-buttons .owl-next {
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  width: 44px !important;
+  height: 44px !important;
+  line-height: 1 !important;
+  margin: 0 !important;
+  padding: 0;
+  border-radius: 50% !important;
+  background: #4904ca !important;
+  color: #fff !important;
+  opacity: .92;
+  cursor: pointer;
+  position: absolute !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, .3);
+  transition: background .25s ease, opacity .25s ease, box-shadow .25s ease;
+}
+#owl-carousel-one .owl-buttons .owl-prev { left: 14px !important; right: auto !important; }
+#owl-carousel-one .owl-buttons .owl-next { right: 14px !important; left: auto !important; }
+#owl-carousel-one .owl-buttons .owl-prev:hover,
+#owl-carousel-one .owl-buttons .owl-next:hover {
+  background: #26006e !important;
+  opacity: 1;
+  transform: translateY(-50%) !important;
+  box-shadow: 0 3px 14px rgba(0, 0, 0, .4);
+}
+/* bold chevron instead of the thin icofont arrow */
+#owl-carousel-one .owl-buttons .owl-prev i,
+#owl-carousel-one .owl-buttons .owl-next i {
+  display: block;
+  font-size: 0;            /* hides the thin icofont glyph */
+  line-height: 1;
+}
+#owl-carousel-one .owl-buttons .owl-prev i::before,
+#owl-carousel-one .owl-buttons .owl-next i::before {
+  font-family: "Font Awesome 5 Free" !important;
+  font-weight: 900 !important;
+  font-size: 18px;
+  line-height: 1;
+  color: #fff;
+}
+#owl-carousel-one .owl-buttons .owl-prev i::before { content: "\f053"; margin-right: 2px; }
+#owl-carousel-one .owl-buttons .owl-next i::before { content: "\f054"; margin-left: 2px; }
+@media (max-width: 767.98px) {
+  #owl-carousel-one .owl-buttons .owl-prev,
+  #owl-carousel-one .owl-buttons .owl-next { width: 32px !important; height: 32px !important; }
+  #owl-carousel-one .owl-buttons .owl-prev { left: 8px !important; }
+  #owl-carousel-one .owl-buttons .owl-next { right: 8px !important; }
+  #owl-carousel-one .owl-buttons .owl-prev i::before,
+  #owl-carousel-one .owl-buttons .owl-next i::before { font-size: 13px; }
+}
+
+#owl-carousel-one .owl-wrapper-outer,
+#owl-carousel-one .owl-wrapper,
+#owl-carousel-one .owl-item,
+#owl-carousel-one .item {
+    width: 100%;
+}
+
+#owl-carousel-one .item {
+    position: relative;
+    text-align: center;
+    aspect-ratio: 1650 / 500;
+    overflow: hidden;
+}
+
+#owl-carousel-one .item > a {
+    display: block;
+    width: 100%;
+}
+
+#owl-carousel-one .item img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    margin: 0 auto;
+}
+

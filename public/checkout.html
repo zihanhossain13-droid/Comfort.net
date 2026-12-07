@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- CHECKOUT INDEX NAVBAR DEPENDENCIES -->
+    <link id="checkout-index-navbar-dependencies" rel="stylesheet" href="styles/icon.bin">
+    <link rel="stylesheet" href="frontend/assets/vendor/bootstrap/css/bootstrap.min.css">
+    <link rel="stylesheet" href="frontend/assets/vendor/slider/slider.css">
+    <link rel="stylesheet" href="frontend/assets/vendor/select2/css/select2-bootstrap.css">
+    <link rel="stylesheet" href="frontend/assets/vendor/select2/css/select2.min.css">
+    <link rel="stylesheet" href="frontend/assets/vendor/fontawesome/css/all.min.css">
+    <link rel="stylesheet" href="frontend/assets/vendor/icofont/icofont.min.css">
+    <link rel="stylesheet" href="styles/swiper-bundle.min.css">
+    <link rel="stylesheet" href="frontend/assets/vendor/owl-carousel/owl.carousel.css">
+    <link rel="stylesheet" href="frontend/assets/vendor/owl-carousel/owl.theme.css">
+    <link rel="stylesheet" href="frontend/assets/vendor/animate/animate.min.css">
+    <link rel="stylesheet" href="frontend/assets/vendor/animate/animate.css">
+    <link rel="stylesheet" href="frontend/assets/vendor/ekko-lightbox/ekko-lightbox.css">
+    <link rel="stylesheet" href="frontend/assets/vendor/magnify/magnific-popup.min.css">
+    <link rel="stylesheet" href="frontend/assets/vendor/whatsapp/floating-wpp.min.css">
+    <link rel="stylesheet" href="styles/toastr.min.css">
+    <link rel="stylesheet" href="frontend/assets/css/style.css?v=20261012-mobile-signup-1">
+    <title>Checkout | Comfort</title>
+    <style>
+        * { box-sizing: border-box; }
+        body { margin: 0; background: #f7f7f7; font-family: Arial, sans-serif; color: #333; }        /* Keep checkout content below the exact Index navbar */
+        .checkout-page {
+            margin-top: 145px !important;
+            margin-bottom: 40px !important;
+        }
+
+        @media (max-width: 991px) {
+            .checkout-page {
+                margin-top: 95px !important;
+            }
+        }
+
+        .checkout-page { max-width: 1100px; margin: 40px auto; padding: 0 20px; }
+        .checkout-heading { text-align: center; margin-bottom: 30px; }
+        .checkout-heading h1 { font-size: 32px; margin-bottom: 8px; color: #222; }
+        .checkout-heading p { color: #777; margin: 0; }
+        .checkout-layout { display: grid; grid-template-columns: 1fr 400px; gap: 30px; }
+        @media (max-width: 768px) { .checkout-layout { grid-template-columns: 1fr; } }
+        .checkout-box { background: #fff; border: 1px solid #e5e5e5; border-radius: 6px; padding: 25px; margin-bottom: 25px; }
+        .checkout-box h2 { font-size: 20px; margin-top: 0; margin-bottom: 20px; border-bottom: 1px solid #eee; padding-bottom: 12px; }
+        .form-group { margin-bottom: 18px; }
+        .form-group label { display: block; font-weight: bold; margin-bottom: 6px; font-size: 14px; color: #444; }
+        .form-control-input { width: 100%; padding: 12px 14px; border: 1px solid #ccc; border-radius: 4px; font-size: 15px; }
+        .form-control-input:focus { border-color: #b08a52; outline: none; }
+        textarea.form-control-input { min-height: 90px; resize: vertical; }
+        .order-summary-item { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid #eee; font-size: 14px; }
+        .order-summary-item img { width: 48px; height: 48px; object-fit: cover; border-radius: 4px; margin-right: 12px; }
+        .order-summary-item .item-details { flex: 1; }
+        .order-summary-total { display: flex; justify-content: space-between; font-size: 18px; font-weight: bold; margin-top: 18px; padding-top: 15px; border-top: 2px solid #ddd; }
+        .btn-place-order { width: 100%; background: #b08a52; color: #fff; border: 0; padding: 14px; font-size: 16px; font-weight: bold; border-radius: 4px; cursor: pointer; transition: background .2s; }
+        .btn-place-order:hover { background: #967341; }
+        .btn-place-order:disabled { background: #ccc; cursor: not-allowed; }
+        .payment-method-option { display: flex; align-items: flex-start; gap: 12px; border: 1px solid #b08a52; background: #fff8ef; border-radius: 6px; padding: 14px 16px; }
+        .payment-method-option input[type="radio"] { margin-top: 3px; accent-color: #b08a52; }
+        .payment-method-option .pm-title { font-weight: bold; color: #222; }
+        .payment-method-option .pm-desc { font-size: 13px; color: #777; margin-top: 2px; }
+        .error-box { display: none; background: #fff1f0; border: 1px solid #ffa39e; color: #cf1322; padding: 12px; border-radius: 4px; margin-bottom: 20px; font-size: 14px; }
+        .success-card { display: none; position: relative; width: 100%; max-width: 920px; margin: 12px auto 0; overflow: hidden; padding: 48px 36px 40px; border: 1px solid #e8e7ef; border-radius: 22px; background: radial-gradient(circle at 50% 0, #f3ecfb 0, #fff 42%); box-shadow: 0 20px 60px rgba(42, 20, 68, .12); text-align: center; animation: checkoutSuccessIn .55s cubic-bezier(.2,.8,.2,1) both; }
+        .success-card::before { position: absolute; top: 0; left: 0; width: 100%; height: 5px; background: linear-gradient(90deg, #54208a, #8b5bd3, #ff8a00); content: ''; }
+        .success-icon { display: grid; width: 76px; height: 76px; margin: 0 auto 22px; place-items: center; border: 1px solid #b8edce; border-radius: 50%; background: #eafaf0; box-shadow: 0 8px 22px rgba(34, 197, 94, .13); }
+        .success-card .success-icon i { display: block; margin: 0; color: #22a957; font-size: 43px; line-height: 1; }
+        .success-card h2 { margin: 0 0 12px; color: #20152b; font-size: clamp(25px, 4vw, 34px); font-weight: 750; letter-spacing: -.035em; }
+        .success-card p { max-width: 650px; margin: 0 auto; color: #657084; font-size: 15px; line-height: 1.75; }
+        .nav-back-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 28px; }
+        .nav-back-links a { display: inline-flex; min-height: 46px; align-items: center; justify-content: center; padding: 0 22px; border: 1px solid #ded7e9; border-radius: 10px; background: #fff; color: #54208a; font-weight: 700; text-decoration: none; transition: transform .18s ease, box-shadow .18s ease, background .18s ease; }
+        .nav-back-links a:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(42, 20, 68, .12); text-decoration: none; }
+        .nav-back-links a.success-primary { border-color: #54208a; background: linear-gradient(135deg, #54208a, #7141a8); color: #fff; }
+        @keyframes checkoutSuccessIn { from { opacity: 0; transform: translateY(14px) scale(.985); } to { opacity: 1; transform: translateY(0) scale(1); } }
+        @media (max-width: 575.98px) { .success-card { padding: 38px 20px 28px; border-radius: 17px; } .success-icon { width: 66px; height: 66px; margin-bottom: 18px; } .nav-back-links { flex-direction: column; } .nav-back-links a { width: 100%; } }
+        @media (prefers-reduced-motion: reduce) { .success-card { animation: none; } .nav-back-links a { transition: none; } }
+
+        /* Delivery form (rounded fields, two-column rows) */
+        .form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+        @media (max-width: 575.98px) { .form-row-2 { grid-template-columns: 1fr; gap: 0; } }
+        #checkout-form .form-group label { font-weight: 600; color: #3b4256; }
+        #checkout-form .form-control-input { border: 1px solid #dfe3ee; border-radius: 12px; background: #fff; }
+        #checkout-form .form-control-input:focus { border-color: #b08a52; box-shadow: 0 0 0 3px rgba(176,138,82,.15); }
+        #checkout-form textarea.form-control-input { min-height: 100px; }
+        .phone-field { display: flex; gap: 8px; }
+        .phone-field select.form-control-input { flex: 0 0 112px; width: 112px; padding-left: 10px; padding-right: 6px; }
+        .phone-field input.form-control-input { flex: 1 1 auto; min-width: 0; }
+        .form-control-input.is-invalid { border-color: #cf1322 !important; }
+    </style>
+    <style id="checkout-common-navbar-fix">
+        body {
+            padding-top: 0 !important;
+        }
+
+        .checkout-page {
+            margin-top: 110px !important;
+            margin-bottom: 40px !important;
+        }
+
+        @media (max-width: 991px) {
+            .checkout-page {
+                margin-top: 90px !important;
+            }
+        }
+
+        .checkout-footer {
+            margin-top: 50px;
+        }
+    </style>
+</head>
+<body>
+    <!-- COMMON NAVBAR -->
+    <div id="common-navbar-root"></div>
+
+    <main class="checkout-page">
+        <div class="checkout-heading">
+            <h1>Complete Your Order</h1>
+            <p>Review your items and enter your delivery details</p>
+        </div>
+
+        <div id="error-message" class="error-box"></div>
+
+        <div id="success-view" class="success-card">
+            <div class="success-icon"><i class="icofont icofont-check-circled" aria-hidden="true"></i></div>
+            <h2>Thank You For Your Order!</h2>
+            <p id="success-order-details">Your order has been placed successfully.</p>
+            <div class="nav-back-links">
+                <a href="/orders" class="success-secondary">View My Orders</a>
+                <a href="/" class="success-primary"><i class="fas fa-arrow-left" aria-hidden="true" style="margin-right:8px;"></i>Continue Shopping</a>
+            </div>
+        </div>
+
+        <div id="checkout-form-container" class="checkout-layout">
+            <section class="checkout-box">
+                <h2>Delivery Information</h2>
+                <form id="checkout-form" novalidate>
+                    <div class="form-row-2">
+                        <div class="form-group">
+                            <label for="customer_name">Full name</label>
+                            <input type="text" id="customer_name" name="customer_name" class="form-control-input" required autocomplete="name">
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone</label>
+                            <div class="phone-field">
+                                <select id="country_code" name="country_code" class="form-control-input" aria-label="Country code">
+                                    <option value="+880" selected>BD +880</option>
+                                    <option value="+91">IN +91</option>
+                                    <option value="+92">PK +92</option>
+                                    <option value="+977">NP +977</option>
+                                    <option value="+94">LK +94</option>
+                                    <option value="+975">BT +975</option>
+                                    <option value="+960">MV +960</option>
+                                    <option value="+93">AF +93</option>
+                                    <option value="+971">AE +971</option>
+                                    <option value="+966">SA +966</option>
+                                    <option value="+974">QA +974</option>
+                                    <option value="+965">KW +965</option>
+                                    <option value="+968">OM +968</option>
+                                    <option value="+973">BH +973</option>
+                                    <option value="+60">MY +60</option>
+                                    <option value="+65">SG +65</option>
+                                    <option value="+66">TH +66</option>
+                                    <option value="+62">ID +62</option>
+                                    <option value="+63">PH +63</option>
+                                    <option value="+84">VN +84</option>
+                                    <option value="+86">CN +86</option>
+                                    <option value="+81">JP +81</option>
+                                    <option value="+82">KR +82</option>
+                                    <option value="+852">HK +852</option>
+                                    <option value="+90">TR +90</option>
+                                    <option value="+20">EG +20</option>
+                                    <option value="+27">ZA +27</option>
+                                    <option value="+234">NG +234</option>
+                                    <option value="+254">KE +254</option>
+                                    <option value="+44">UK +44</option>
+                                    <option value="+353">IE +353</option>
+                                    <option value="+49">DE +49</option>
+                                    <option value="+33">FR +33</option>
+                                    <option value="+39">IT +39</option>
+                                    <option value="+34">ES +34</option>
+                                    <option value="+31">NL +31</option>
+                                    <option value="+46">SE +46</option>
+                                    <option value="+7">RU +7</option>
+                                    <option value="+1">US/CA +1</option>
+                                    <option value="+52">MX +52</option>
+                                    <option value="+55">BR +55</option>
+                                    <option value="+61">AU +61</option>
+                                    <option value="+64">NZ +64</option>
+                                </select>
+                                <input type="tel" id="phone" name="phone" class="form-control-input" required inputmode="numeric" maxlength="11" pattern="[0-9]{6,11}" autocomplete="tel-national">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email (optional)</label>
+                        <input type="email" id="email" name="email" class="form-control-input" autocomplete="email">
+                    </div>
+                    <div class="form-group">
+                        <label for="address">Address</label>
+                        <textarea id="address" name="address" class="form-control-input" required autocomplete="street-address"></textarea>
+                    </div>
+                    <div class="form-row-2">
+                        <div class="form-group">
+                            <label for="city">City</label>
+                            <input type="text" id="city" name="city" class="form-control-input" required autocomplete="address-level2">
+                        </div>
+                        <div class="form-group">
+                            <label for="area">Area</label>
+                            <input type="text" id="area" name="area" class="form-control-input" required autocomplete="address-level3">
+                        </div>
+                    </div>
+                    <div class="form-row-2">
+                        <div class="form-group">
+                            <label for="postal_code">Postal code</label>
+                            <input type="text" id="postal_code" name="postal_code" class="form-control-input" required maxlength="20" autocomplete="postal-code">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Payment Method</label>
+                        <div class="payment-method-option">
+                            <input type="radio" id="payment_cod" name="payment_method" value="Cash on Delivery" checked readonly>
+                            <div>
+                                <div class="pm-title">Cash on Delivery</div>
+                                <div class="pm-desc">Pay in cash when your order is delivered to your address.</div>
+                            </div>
+                        </div>
+                    </div>
+                    <button type="submit" id="submit-btn" class="btn-place-order">Place Order</button>
+                    <p id="guest-signup-note" style="margin:14px 0 0;color:#777;font-size:13px;text-align:center;">
+                        You can place your order without an account. Want to create one?
+                        <a href="#login" id="checkout-signup-link" data-target="#login" style="color:#6d35b5;font-weight:600;">Sign up here</a>.
+                    </p>
+                </form>
+            </section>
+
+            <aside class="checkout-box">
+                <h2>Order Summary</h2>
+                <div id="cart-summary-items">Loading items...</div>
+                <div class="order-summary-total">
+                    <span>Total</span>
+                    <span id="order-total-amount">&#2547;0.00</span>
+                </div>
+                <div style="margin-top:20px;text-align:center;">
+                    <a href="/" style="color:#777;font-size:13px;text-decoration:none;">Continue Shopping</a>
+                </div>
+            </aside>
+        </div>
+    </main>
+
+    <script>
+        const BASE = window.location.pathname.startsWith('/cmftcomplete') ? '/cmftcomplete' : '';
+        let cartItems = [];
+        let checkoutUser = null;
+
+        // Adjust back links for subfolder installations
+        if (BASE) {
+            document.querySelectorAll('a[href="/orders"]').forEach(a => a.href = BASE + '/orders');
+            document.querySelectorAll('a[href="/"]').forEach(a => a.href = BASE + '/');
+        }
+
+        // Phone: digits only, max 11 digits. Country code comes from the select.
+        const phoneInput = document.getElementById('phone');
+        phoneInput.addEventListener('input', function () {
+            this.value = this.value.replace(/\D/g, '').slice(0, 11);
+        });
+
+        function prefillPhone(stored) {
+            // Saved phone may look like "+880 01712345678", "+8801712345678" or "01712345678".
+            const select = document.getElementById('country_code');
+            let raw = String(stored).trim();
+            if (raw.startsWith('+')) {
+                const codes = [...select.options].map(o => o.value).sort((x, y) => y.length - x.length);
+                const compact = raw.replace(/[\s()-]/g, '');
+                const hit = codes.find(c => compact.startsWith(c));
+                if (hit) {
+                    select.value = hit;
+                    raw = compact.slice(hit.length);
+                    // "+8801712345678" -> local part is 1712345678; BD numbers are written with a leading 0.
+                    if (hit === '+880' && raw.length === 10 && raw[0] === '1') raw = '0' + raw;
+                }
+            }
+            phoneInput.value = raw.replace(/\D/g, '').slice(0, 11);
+        }
+
+        // "Sign up here" -> open the Login / Register modal on the Register tab.
+        document.getElementById('checkout-signup-link').addEventListener('click', function () {
+            setTimeout(function () {
+                const tab = document.querySelector('#login .nav-link-login[href="#register"]');
+                if (tab) tab.click();
+            }, 150);
+        });
+
+        // Remember guest orders in this browser so "My Orders" works without login.
+        function rememberGuestOrder(id, token) {
+            if (!id || !token) return;
+            try {
+                const list = JSON.parse(localStorage.getItem('cmft_guest_orders') || '[]');
+                list.unshift({ id: id, token: token });
+                localStorage.setItem('cmft_guest_orders', JSON.stringify(list.slice(0, 50)));
+            } catch (e) {}
+        }
+
+        const BUY_NOW = new URLSearchParams(window.location.search).get('buy_now');
+
+        async function initCheckout() {
+            // 1. Fetch user data if logged in
+            try {
+                const userRes = await fetch(BASE + '/auth/me', {
+                    headers: { 'Accept': 'application/json' },
+                    credentials: 'same-origin'
+                });
+                if (userRes.ok) {
+                    const user = await userRes.json();
+                    if (user && user.id) {
+                        checkoutUser = user;
+                        document.getElementById('customer_name').value = user.name || '';
+                        prefillPhone(user.phone || '');
+                        document.getElementById('email').value = user.email || '';
+                        document.getElementById('address').value = user.address || '';
+                        const note = document.getElementById('guest-signup-note');
+                        if (note) note.style.display = 'none';
+                    }
+                }
+            } catch (e) { /* unauthenticated or guest */ }
+
+            // 2. Items: "Buy Now" orders only that product (cart is not touched);
+            //    otherwise the normal cart.
+            if (BUY_NOW) {
+                try {
+                    let product = null;
+                    if (/^\d+$/.test(BUY_NOW)) {
+                        const r = await fetch(BASE + '/api/products/' + encodeURIComponent(BUY_NOW), { headers: { 'Accept': 'application/json' } });
+                        if (r.ok) product = await r.json();
+                    } else {
+                        // Buy Now buttons carry the product slug; the API can look it up directly.
+                        const r = await fetch(BASE + '/api/products?slugs=' + encodeURIComponent(BUY_NOW), { headers: { 'Accept': 'application/json' } });
+                        if (r.ok) {
+                            const j = await r.json();
+                            const list = Array.isArray(j) ? j : (j.data || []);
+                            product = list.find(p => p.slug === BUY_NOW) || list[0] || null;
+                        }
+                    }
+                    cartItems = product ? [{ product_id: product.id, quantity: 1, product: product }] : [];
+                } catch (e) { cartItems = []; }
+            } else {
+            // 2. Fetch cart items
+            try {
+                const cartRes = await fetch(BASE + '/api/cart', {
+                    headers: { 'Accept': 'application/json' },
+                    credentials: 'same-origin'
+                });
+                if (cartRes.ok) {
+                    const cartJson = await cartRes.json();
+                    cartItems = Array.isArray(cartJson) ? cartJson : [];
+                }
+            } catch (e) {}
+
+            // Fallback for guest users using localStorage cart
+            if ((!cartItems || !cartItems.length) && localStorage.getItem('cart')) {
+                try {
+                    const localCart = JSON.parse(localStorage.getItem('cart') || '[]');
+                    if (localCart.length) {
+                        const prodsRes = await fetch(BASE + '/api/products?per_page=200', {
+                            headers: { 'Accept': 'application/json' }
+                        });
+                        if (prodsRes.ok) {
+                            const prodsJson = await prodsRes.json();
+                            const prods = prodsJson.data || prodsJson;
+                            const prodMap = {};
+                            prods.forEach(p => prodMap[p.id] = p);
+                            cartItems = localCart.map(i => ({
+                                product_id: i.product_id,
+                                quantity: i.quantity || 1,
+                                product: prodMap[i.product_id]
+                            })).filter(i => i.product);
+                        }
+                    }
+                } catch(e){}
+            }
+
+            }
+
+            renderCartSummary();
+        }
+
+        function renderCartSummary() {
+            const container = document.getElementById('cart-summary-items');
+            const totalEl = document.getElementById('order-total-amount');
+            const submitBtn = document.getElementById('submit-btn');
+
+            if (!cartItems || !cartItems.length) {
+                container.innerHTML = '<p style="color:#888;padding:15px 0;">Your cart is empty.</p>';
+                totalEl.textContent = '৳0.00';
+                submitBtn.disabled = true;
+                return;
+            }
+
+            let total = 0;
+            container.innerHTML = cartItems.map(item => {
+                const p = item.product || {};
+                const name = p.name || ('Product #' + item.product_id);
+                const originalPrice = Number(p.price || 0);
+                const discount = Math.min(100, Math.max(0, Number(p.discount_percentage) || 0));
+                const price = Math.round(originalPrice * (1 - discount / 100) * 100) / 100;
+                const sub = price * item.quantity;
+                total += sub;
+                const discountLabel = Number.isInteger(discount) ? String(discount) : discount.toFixed(2).replace(/\.?0+$/, '');
+                const unitHtml = discount > 0
+                    ? `Qty: ${item.quantity} &times; <s style="color:#999;">&#2547;${originalPrice.toFixed(2)}</s> <b style="color:#d62828;">&#2547;${price.toFixed(2)}</b> <span style="display:inline-block;background:#e53935;color:#fff;font-size:10px;font-weight:700;padding:1px 5px;border-radius:3px;">${discountLabel}% OFF</span>`
+                    : `Qty: ${item.quantity} &times;`;
+                let img = p.image || 'images/1-0000-layer-8_500x500.webp';
+                img = (BASE || '') + '/' + img.replace(/^\/+/, '');
+                return `
+                    <div class="order-summary-item">
+                        <img src="${img}" alt="${name}">
+                        <div class="item-details">
+                            <strong>${name}</strong>
+                            <div style="color:#777;font-size:12px;">${unitHtml}</div>
+                        </div>
+                        <div><strong>&#2547;${sub.toFixed(2)}</strong></div>
+                    </div>
+                `;
+            }).join('');
+
+            totalEl.textContent = '৳' + total.toFixed(2);
+            submitBtn.disabled = false;
+        }
+
+        document.getElementById('checkout-form').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const errBox = document.getElementById('error-message');
+            const btn = document.getElementById('submit-btn');
+            errBox.style.display = 'none';
+
+            if (!cartItems.length) {
+                errBox.textContent = 'Your cart is empty. Please add items before checking out.';
+                errBox.style.display = 'block';
+                return;
+            }
+
+            const required = ['customer_name', 'phone', 'address', 'city', 'area', 'postal_code'];
+            let firstBad = null;
+            required.forEach(function (id) {
+                const el = document.getElementById(id);
+                const bad = !el.value.trim();
+                el.classList.toggle('is-invalid', bad);
+                if (bad && !firstBad) firstBad = el;
+            });
+            if (firstBad) {
+                errBox.textContent = 'Please fill in all required fields.';
+                errBox.style.display = 'block';
+                firstBad.focus();
+                return;
+            }
+            if (!/^[0-9]{6,11}$/.test(phoneInput.value)) {
+                phoneInput.classList.add('is-invalid');
+                errBox.textContent = 'Phone number must be 6 to 11 digits (numbers only).';
+                errBox.style.display = 'block';
+                phoneInput.focus();
+                return;
+            }
+            phoneInput.classList.remove('is-invalid');
+
+            btn.disabled = true;
+            btn.textContent = 'Processing Order...';
+
+            const payload = {
+                customer_name: document.getElementById('customer_name').value.trim(),
+                email: document.getElementById('email').value.trim() || null,
+                country_code: document.getElementById('country_code').value,
+                phone: phoneInput.value.replace(/\D/g, ''),
+                address: document.getElementById('address').value.trim(),
+                city: document.getElementById('city').value.trim(),
+                area: document.getElementById('area').value.trim(),
+                postal_code: document.getElementById('postal_code').value.trim(),
+                payment_method: 'Cash on Delivery',
+                buy_now: !!BUY_NOW,
+                items: cartItems.map(item => ({
+                    product_id: item.product_id,
+                    quantity: item.quantity
+                }))
+            };
+
+            try {
+                const res = await fetch(BASE + '/api/orders', {
+                    method: 'POST',
+                    credentials: 'same-origin',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json'
+                    },
+                    body: JSON.stringify(payload)
+                });
+
+                const data = await res.json();
+
+                if (!res.ok) {
+                    const msg = data.message || Object.values(data.errors || {}).flat().join(' ') || 'Could not place order.';
+                    throw new Error(msg);
+                }
+
+                // Clear local cart + remember this order for guest "My Orders"
+                if (!BUY_NOW) localStorage.removeItem('cart'); // Buy Now leaves the cart as it was
+                rememberGuestOrder(data.id, data.access_token);
+                window.dispatchEvent(new Event('cmft:cart-changed'));
+
+                // Show success view
+                document.getElementById('checkout-form-container').style.display = 'none';
+                document.querySelector('.checkout-heading').style.display = 'none';
+                
+                const successView = document.getElementById('success-view');
+                document.getElementById('success-order-details').textContent =
+                    `Order #${data.id} has been placed for ৳${Number(data.total).toFixed(2)} (Cash on Delivery). We’ll contact you using the phone number you provided.`;
+                successView.style.display = 'block';
+
+            } catch (err) {
+                errBox.textContent = err.message;
+                errBox.style.display = 'block';
+                btn.disabled = false;
+                btn.textContent = 'Place Order';
+            }
+        });
+
+        initCheckout();
+    </script>
+
+<script src="frontend/assets/js/common-footer.js?v=20261008-footer-phone-2"></script>
+<link rel="stylesheet" href="frontend/assets/css/demo6b00.css">
+<script src="frontend/assets/vendor/jquery/jquery.min.js" type="text/javascript"></script>
+<script src="frontend/assets/js/hc-offcanvas-nav0235.js" type="text/javascript"></script>
+<script src="frontend/assets/js/custom.js?v=20261014-clean-1" type="text/javascript"></script>
+    <script src="frontend/assets/vendor/bootstrap/js/bootstrap.bundle.min.js" type="text/javascript"></script>
+    <script src="frontend/assets/vendor/select2/js/select2.full.min.js" type="text/javascript"></script>
+    <script src="frontend/assets/vendor/owl-carousel/owl.carousel.js" type="text/javascript"></script>
+    <script src="frontend/assets/vendor/scrollup/jquery.scrollUp.min.js" type="text/javascript"></script>
+    <script src="frontend/assets/vendor/magnify/jquery.magnific-popup.min.js" type="text/javascript"></script>
+    <!-- CHECKOUT FOOTER -->
+
+</body>
+</html>
